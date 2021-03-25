@@ -6,8 +6,8 @@ fi
 
 base=$(dirname $0)
 
-APP="/openair-upf/bin/vpp"
-ARGS="-c /openair-upf/bin/startup_debug.conf"
+APP="$base/bin/vpp"
+ARGS="-c $base/etc/startup_debug.conf"
 
 USAGE="Usage: run.sh [-r] [ debug ]
        debug:	executes vpp under gdb"
@@ -15,8 +15,8 @@ USAGE="Usage: run.sh [-r] [ debug ]
 while getopts ":r" opt; do
     case $opt in
 	r)
-	    APP="/openair-upf/bin/vpp"
-	    ARGS="-c $base/startup.conf"
+	    APP="$base/bin/vpp"
+	    ARGS="-c $base/etc/startup.conf"
 	    ;;
 	\?)
 	    echo "Invalid option: -$OPTARG\n" >&2

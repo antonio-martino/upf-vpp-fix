@@ -1,7 +1,31 @@
-## 1. Build vpp-upf
+# 1.  Retrieve the proper code version #
 
-```git clone -b vpp-upf https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp.git```
+```bash
+$ git clone https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp.git
 
-```cd oai-cn5g-upf-vpp```
+$ cd oai-cn5g-upf-vpp
 
-```docker build --tag vpp-upg:latest --file docker/Dockerfile .
+$ git checkout vpp-upf
+```
+
+# 2. Generic Parameters #
+
+Here in our network configuration, we need to pass the "GIT PROXY" configuration.
+
+*   If you do not need, remove the `--build-arg EURECOM_PROXY=".."` option.
+*   If you do need it, change with your proxy value.
+
+# 3. Build vpp-upf image #
+## 3.1 On a Ubuntu 18.04 Host ##
+
+```bash
+$ docker build --target vpp-upg --tag vpp-upg:latest \
+               --file docker/Dockerfile.ubuntu.18.04 \
+               --build-arg EURECOM_PROXY="http://proxy.eurecom.fr:8080" . 
+```
+
+##  3.2 On a CentOS 8 Host ##
+
+```
+To Do
+```

@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 ip link set eth0 down
 ip link set eth0 name access
 ip link set access up
@@ -10,7 +12,9 @@ ip link set eth2 down
 ip link set eth2 name sgi
 ip link set sgi up
 
-ip route add 10.10.10.0/24 via 192.168.63.198 dev sgi 
-ip route add 192.168.62.0/24 dev access
-ip route add 192.168.61/24 dev core
-ip route add 192.168.63.0/24 dev sgi
+ip route add @NETWORK_UE_IP@ via @UE_DL_Gw@ dev sgi 
+
+ip route add @SUBNET_ACCESS@ dev access
+ip route add @SUBNET_CORE@ dev core
+ip route add @SUBNET_SGI@ dev sgi
+
