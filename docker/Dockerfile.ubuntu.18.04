@@ -9,7 +9,7 @@
 # */
 #---------------------------------------------------------------------
 #
-# Dockerfile for the Open-Air-Interface UPF service
+# Dockerfile for the VPP-UPF service
 #   Valid for Ubuntu-18.04 (bionic)
 #
 #---------------------------------------------------------------------
@@ -38,7 +38,7 @@ RUN git clone https://github.com/travelping/upg-vpp.git
 RUN mv upg-vpp/upf/ vpp/src/plugins/ 
 RUN mv upg-vpp/vpp-patches/* scripts/patches/
 RUN mv upg-vpp/vpp.spec /
-RUN ./scripts/apply_vpp_patches
+RUN ./scripts/apply_vpp_patches.sh
 RUN touch /etc/apt/apt.conf.d/90forceyes
 RUN echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes
 RUN echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes
@@ -61,28 +61,30 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes && DE
     openssl \
     libhyperscan-dev \
     iproute2 \
+    vim \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /openair-upf/bin/
 COPY --from=vpp-upf-builder /vpp-upf/scripts/entrypoint.sh /openair-upf/bin/entrypoint.sh
-COPY --from=vpp-upf-builder /vpp-upf/scripts/run.sh  /openair-upf/run.sh
 COPY --from=vpp-upf-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp vpp
 COPY --from=vpp-upf-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl vppctl
 
 WORKDIR /openair-upf/etc
 COPY --from=vpp-upf-builder /vpp-upf/scripts/upf_conf/init.conf /openair-upf/etc/init.conf
 COPY --from=vpp-upf-builder /vpp-upf/scripts/upf_conf/startup_debug.conf /openair-upf/etc/startup_debug.conf
-COPY --from=vpp-upf-builder /vpp-upf/scripts/add_route.sh /openair-upf/etc/add_route.sh
 
 WORKDIR /usr/lib/x86_64-linux-gnu/
 COPY --from=vpp-upf-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/ .
 RUN ldconfig
 RUN groupadd vpp
 
-#expose
-#EXPOSE <write the port numbers>
-
 WORKDIR /openair-upf/
+COPY --from=vpp-upf-builder /vpp-upf/scripts/run.sh  /openair-upf/run.sh
+
+#expose
+#EXPOSE 8085/udp 2152/udp
 
 ENTRYPOINT ["/openair-upf/bin/entrypoint.sh"]
+
 CMD ["/openair-upf/run.sh"]
+
