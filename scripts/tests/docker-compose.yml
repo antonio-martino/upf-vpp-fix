@@ -2,19 +2,29 @@ version: '3.8'
 
 services:
     mysql:
-        image: mysql:latest
-        container_name: mysql
+        container_name: vpptest-mysql
+        image: mysql:5.7
+        volumes:
+            - ./oai_db.sql:/docker-entrypoint-initdb.d/oai_db.sql
+            - ./mysql-healthcheck.sh:/tmp/mysql-healthcheck.sh
+        environment:
+            - TZ=Europe/Paris
+            - MYSQL_DATABASE=oai_db
+            - MYSQL_USER=test
+            - MYSQL_PASSWORD=test
+            - MYSQL_ROOT_PASSWORD=linux
+        healthcheck:
+            test: /bin/bash -c "/tmp/mysql-healthcheck.sh"
+            interval: 10s
+            timeout: 5s
+            retries: 5
         networks:
             public_net:
                 ipv4_address: 192.168.74.200
-        environment:
-            MYSQL_ROOT_PASSWORD: 'linux'
-        volumes:
-          - ./oai_db.sql:/oai_db.sql
-          
+
     oai-smf:
         image: oai-smf:vpp-upf
-        container_name: oai-smf
+        container_name: vpptest-oai-smf
         privileged: true
         networks:
             public_net:
@@ -53,7 +63,7 @@ services:
 
     oai-amf:
         image: oai-amf:develop
-        container_name: oai-amf
+        container_name: vpptest-oai-amf
         privileged: true
         networks:
             public_net:
@@ -110,7 +120,7 @@ services:
     oai-vpp:
         image: vpp-upg:latest
         privileged: true
-        container_name: oai-vpp-upf
+        container_name: vpptest-oai-vpp-upf
         networks:
             public_net_access:
                 ipv4_address: 192.168.75.197
@@ -172,7 +182,7 @@ services:
     oai-nat:
         image: ubuntu:bionic
         privileged: true
-        container_name: oai-nat
+        container_name: vpptest-oai-nat
         networks:
             public_net:
                 ipv4_address: 192.168.74.205
@@ -187,7 +197,7 @@ services:
     gnbsim:
         image: gnbsim:latest
         privileged: true
-        container_name: gnbsim
+        container_name: vpptest-gnbsim
         environment:
             MCC: 208
             MNC: 95
@@ -216,7 +226,7 @@ services:
             public_net_access:
                 ipv4_address: 192.168.75.198
         volumes:
-               - ./lib/modules/5.8.0-43-generic/kernel/drivers/net/gtp.ko:/lib/modules/5.8.0-43-generic/kernel/drivers/net/gtp.ko
+               - ./lib/modules/4.15.0-76-generic/kernel/drivers/net/gtp.ko:/lib/modules/5.8.0-43-generic/kernel/drivers/net/gtp.ko
 
 networks:
     public_net:
