@@ -21,8 +21,20 @@ FROM ubuntu:18.04 AS vpp-upf-builder
 
 ARG NEEDED_GIT_PROXY
 
+ENV DEBIAN_FRONTEND=noninteractive
+
 # Installing hyperscan library for upf plugin
-RUN apt update && apt install git sudo wget make build-essential libhyperscan-dev -y
+RUN apt update && \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes && \
+    DEBIAN_FRONTEND=noninteractive apt-get install --yes \
+        git \
+        sudo \
+        wget \
+        make \
+        build-essential \
+        libhyperscan-dev \
+  && rm -rf /var/lib/apt/lists/*
+
 
 # Some GIT configuration commands quite useful
 RUN /bin/bash -c "if [[ -v NEEDED_GIT_PROXY ]]; then git config --global http.proxy $NEEDED_GIT_PROXY; fi"
@@ -33,15 +45,19 @@ WORKDIR /vpp-upf
 COPY scripts/ /vpp-upf/scripts
 
 # Applying vpp patches
-RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && cd vpp/ && git checkout -b downstream
-RUN git clone https://github.com/travelping/upg-vpp.git
-RUN mv upg-vpp/upf/ vpp/src/plugins/ 
-RUN mv upg-vpp/vpp-patches/* scripts/patches/
-RUN mv upg-vpp/vpp.spec /
-RUN ./scripts/apply_vpp_patches.sh
-RUN touch /etc/apt/apt.conf.d/90forceyes
-RUN echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes
-RUN echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes
+RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
+    git clone https://github.com/travelping/upg-vpp.git && \
+    # For the moment let us fix a given commit
+    cd upg-vpp && \
+    git checkout -f 4d32e1721c1e9a1bd7ea861658f502a64f9b4073 && \
+    cd .. && \
+    mv upg-vpp/upf/ vpp/src/plugins/ && \
+    mv upg-vpp/vpp-patches/* scripts/patches/ && \
+    mv upg-vpp/vpp.spec / && \
+    ./scripts/apply_vpp_patches.sh && \
+    touch /etc/apt/apt.conf.d/90forceyes && \
+    echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes && \
+    echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes
 
 # To Do - remove unnecessary pulgin build to optimise build time e.g. ipsec, dpdk etc.
 
@@ -51,17 +67,19 @@ RUN make install-dep build-release -C vpp
 #---------------------------------------------------------------------
 # TARGET IMAGE
 #---------------------------------------------------------------------
-FROM ubuntu:bionic as vpp-upg
+FROM ubuntu:bionic as vpp-upf
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Europe/Paris
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes && DEBIAN_FRONTEND=noninteractive apt-get install --yes \
-    net-tools \
-    tshark \
-    tzdata\
-    openssl \
-    libhyperscan-dev \
-    iproute2 \
-    vim \
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes && \
+    DEBIAN_FRONTEND=noninteractive apt-get install --yes \
+        net-tools \
+        tshark \
+        tzdata\
+        openssl \
+        libhyperscan-dev \
+        iproute2 \
+        vim \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /openair-upf/bin/
