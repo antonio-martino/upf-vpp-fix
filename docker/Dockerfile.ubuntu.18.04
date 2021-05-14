@@ -79,6 +79,7 @@ RUN apt-get update && \
         openssl \
         libhyperscan-dev \
         iproute2 \
+        iputils-ping \
         vim \
   && rm -rf /var/lib/apt/lists/*
 

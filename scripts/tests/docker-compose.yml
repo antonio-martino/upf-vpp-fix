@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
     mysql:
-        container_name: vpptest-mysql
+        container_name: mysql
         image: mysql:5.7
         volumes:
             - ./oai_db.sql:/docker-entrypoint-initdb.d/oai_db.sql
@@ -24,7 +24,8 @@ services:
 
     oai-smf:
         image: oai-smf:vpp-upf
-        container_name: vpptest-oai-smf
+        depends_on: [oai-vpp]
+        container_name: oai-smf
         privileged: true
         networks:
             public_net:
@@ -60,10 +61,12 @@ services:
             retries: 5
         extra_hosts:
                 - "gw1.vppupf.node.5gcn.mnc95.mcc208.3gppnetwork.org:192.168.74.202"
+                - "gw1.spgw.node.epc.mnc95.mcc208.3gppnetwork.org:192.168.74.199"
 
     oai-amf:
         image: oai-amf:develop
-        container_name: vpptest-oai-amf
+        depends_on: [oai-smf, mysql]
+        container_name: oai-amf
         privileged: true
         networks:
             public_net:
@@ -112,7 +115,7 @@ services:
             OPERATOR_KEY: '63bfa50ee6523365ff14c1f45f88737d'
             NF_REGISTRATION: 'no'
         healthcheck:
-            test: /bin/bash -c "pgrep oai_smf"
+            test: /bin/bash -c "pgrep oai_amf"
             interval: 10s
             timeout: 5s
             retries: 5    
@@ -120,7 +123,7 @@ services:
     oai-vpp:
         image: vpp-upg:latest
         privileged: true
-        container_name: vpptest-oai-vpp-upf
+        container_name: vpp-upf
         networks:
             public_net_access:
                 ipv4_address: 192.168.75.197
@@ -146,7 +149,14 @@ services:
             N6_IPV4_ADDRESS_LOCAL : "192.168.76.202"
             VPP_MAIN_CORE  : 0
             VPP_CORE_WORKER: 1
-
+#            VPP_PLUGIN_PATH: "/usr/lib64/vpp_plugins/"                # RHEL7
+            VPP_PLUGIN_PATH: "/usr/lib/x86_64-linux-gnu/vpp_plugins/" # Ubntu18.04
+        healthcheck:
+            test: /bin/bash -c "pgrep vpp"
+            interval: 10s
+            timeout: 5s
+            retries: 5
+             
     oai-spgwu:
         image: oai-spgwu-tiny:gtp_ext_header
         privileged: true
@@ -182,7 +192,7 @@ services:
     oai-nat:
         image: ubuntu:bionic
         privileged: true
-        container_name: vpptest-oai-nat
+        container_name: oai-nat
         networks:
             public_net:
                 ipv4_address: 192.168.74.205
@@ -196,8 +206,9 @@ services:
 
     gnbsim:
         image: gnbsim:latest
+        depends_on: [oai-amf]
         privileged: true
-        container_name: vpptest-gnbsim
+        container_name: gnbsim
         environment:
             MCC: 208
             MNC: 95
@@ -225,8 +236,11 @@ services:
                 ipv4_address: 192.168.74.198
             public_net_access:
                 ipv4_address: 192.168.75.198
-        volumes:
-               - ./lib/modules/4.15.0-76-generic/kernel/drivers/net/gtp.ko:/lib/modules/5.8.0-43-generic/kernel/drivers/net/gtp.ko
+        healthcheck:
+            test: /bin/bash -c "ifconfig gtp-gnb"
+            interval: 10s
+            timeout: 5s
+            retries: 5
 
 networks:
     public_net:
@@ -244,4 +258,3 @@ networks:
         ipam:
             config:
                 - subnet: 192.168.76.0/24
-

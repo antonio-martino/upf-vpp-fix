@@ -6,9 +6,9 @@
 UPF sould have at least three interfaces viz. access, core and sgi (or N3, N4 and N6/N9 respectively).<br/>
 Here I have three interfaces to docker container. We rename them just for sec of simplicity. There is <br/>
 additional route added for UE traffic 10.10.10.0/24 network <br/>
-
+ <br/>
+ <br/>
 ```bash
-
 ip link set eth0 down
 ip link set eth0 name access
 ip link set access up 
