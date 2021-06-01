@@ -8,6 +8,7 @@ Here I have three interfaces to docker container. We rename them just for sec of
 additional route added for UE traffic 10.10.10.0/24 network <br/>
  <br/>
  <br/>
+
 ```bash
 ip link set eth0 down
 ip link set eth0 name access

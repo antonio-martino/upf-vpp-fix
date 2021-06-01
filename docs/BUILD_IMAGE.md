@@ -5,7 +5,7 @@ $ git clone https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp.git
 
 $ cd oai-cn5g-upf-vpp
 
-$ git checkout develop
+$ git checkout vpp-upf
 ```
 
 # 2. Generic Parameters #
@@ -19,7 +19,7 @@ Here in our network configuration, we need to pass the "GIT PROXY" configuration
 ## 3.1 On a Ubuntu 18.04 Host ##
 
 ```bash
-$ docker build --target vpp-upf --tag vpp-upf:develop \
+$ docker build --target vpp-upg --tag vpp-upg:develop \
                --file docker/Dockerfile.ubuntu.18.04 \
                --build-arg NEEDED_GIT_PROXY="http://proxy.eurecom.fr:8080" .
 ```
@@ -27,7 +27,7 @@ $ docker build --target vpp-upf --tag vpp-upf:develop \
 ##  3.2 On a RHEL 7 Host ##
 
 ```bash
-$ docker build --target vpp-upg --tag vpp-upf:develop \
+$ docker build --target vpp-upg --tag vpp-upg:develop \
                --file docker/Dockerfile.vppupf.rhel7 \
                --build-arg EURECOM_PROXY="http://proxy.eurecom.fr:8080" .
 ```

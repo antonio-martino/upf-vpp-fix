@@ -68,8 +68,8 @@ RUN wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el
          http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm \ 
          && rpm -i *.rpm
 
-WORKDIR /vpp-upg
-COPY scripts/ /vpp-upg/scripts
+WORKDIR /vpp-upf
+COPY scripts/ /vpp-upf/scripts
 
 # Applying vpp patches
 RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
@@ -105,29 +105,29 @@ RUN wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el
          http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm \
          && rpm -i *.rpm && rm *.rpm && yum remove -y wget
 
-WORKDIR /openair-upg/bin/
-COPY --from=vpp-upg-builder /vpp-upg/scripts/entrypoint.sh /openair-upg/bin/entrypoint.sh
-COPY --from=vpp-upg-builder /vpp-upg/vpp/build-root/install-vpp-native/vpp/bin/vpp .
-COPY --from=vpp-upg-builder /vpp-upg/vpp/build-root/install-vpp-native/vpp/bin/vppctl .
+WORKDIR /openair-upf/bin
+COPY --from=vpp-upg-builder /vpp-upf/scripts/entrypoint.sh .
+COPY --from=vpp-upg-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp .
+COPY --from=vpp-upg-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl .
 
-WORKDIR /openair-upg/etc
-COPY --from=vpp-upg-builder /vpp-upg/scripts/upg_conf/init.conf /openair-upg/etc/init.conf
-COPY --from=vpp-upg-builder /vpp-upg/scripts/upg_conf/startup_debug.conf /openair-upg/etc/startup_debug.conf
+WORKDIR /openair-upf/etc
+COPY --from=vpp-upg-builder /vpp-upf/scripts/upg_conf/init.conf .
+COPY --from=vpp-upg-builder /vpp-upf/scripts/upg_conf/startup_debug.conf .
 
 WORKDIR /usr/lib64
-COPY --from=vpp-upg-builder /vpp-upg/vpp/build-root/install-vpp-native/vpp/lib/ .
+COPY --from=vpp-upg-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/ .
 
 RUN ldconfig
 
 RUN groupadd vpp
 
-WORKDIR /vpp-upg/
-COPY --from=vpp-upg-builder /vpp-upg/scripts/run.sh  /openair-upg/run.sh
+WORKDIR /openair-upf
+COPY --from=vpp-upg-builder /vpp-upg/scripts/run.sh  .
 
 #expose
 EXPOSE 8085/udp 2152/udp
 
 ENTRYPOINT ["/openair-upg/bin/entrypoint.sh"]
 
-CMD ["/openair-upg/run.sh"]
+CMD ["/openair-upf/run.sh"]
 

@@ -44,24 +44,21 @@ done
 # Near future we will have multiple interfaces (e.g. two n6 interface for edge computing case)
 # We define in this order in docker-compose -> it is alphabetical order
 #
+SGI_IPV4=$(ifconfig $INTERFACE_SGI | grep "inet " | awk '{print $2}')
 
-SGI_IPV4=$(ifconfig eth2 | grep "inet " | awk '{print $2}')
-
-UE_DL_Gw=$SGI_IPV4
-
-ip link set eth0 down
-ip link set eth0 name access
+ip link set $INTERFACE_ACCESS down
+ip link set $INTERFACE_ACCESS name access
 ip link set access up
 
-ip link set eth1 down
-ip link set eth1 name core
+ip link set $INTERFACE_CORE down
+ip link set $INTERFACE_CORE name core
 ip link set core up
 
-ip link set eth2 down
-ip link set eth2 name sgi
+ip link set $INTERFACE_SGI down
+ip link set $INTERFACE_SGI name sgi
 ip link set sgi up
 
-ip route add $NETWORK_UE_IP via $UE_DL_Gw dev sgi
+ip route add $NETWORK_UE_IP via $SGI_IPV4 dev sgi
 
 echo "Done setting the configuration"
 

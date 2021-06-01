@@ -28,12 +28,3 @@ ubuntu@test-upf:~/oai-cn5g-upf-vpp/build/scripts$ ./build_vpp_upf -I -f
 ```bash
 ubuntu@test-upf:~/oai-cn5g-upf-vpp/build/scripts$ ./build_vpp_upf -c -V -b Debug 
 ```
-### Configure VPP-UPF
-Refer this page for [VPP-UPF configuration](./VPP_UPF_CONFIG.md)
-
-### Launch VPP-UPF 
-
-```bash
-ubuntu@test-upf:~$ cd oai-cn5g-upf-vpp/vpp
-ubuntu@test-upf:~/oai-cn5g-upf-vpp/vpp$ ./run.sh
-```
