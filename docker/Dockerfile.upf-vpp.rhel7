@@ -32,20 +32,10 @@ FROM registry.access.redhat.com/ubi7/ubi:latest AS vpp-upg-builder
 
 ARG NEEDED_GIT_PROXY
 
-#Build inside cluster
-#COPY ./etc-pki-entitlement /etc/pki/entitlement
-#COPY ./rhsm-conf /etc/rhsm
-#COPY ./rhsm-ca /etc/rhsm/ca
-
 COPY tmp/ca/redhat-uep.pem /etc/rhsm/ca
 COPY tmp/entitlement/*.pem /etc/pki/entitlement
 
-#ENV DEBIAN_FRONTEND=noninteractive
-#ENV TZ=Europe
-#RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-
 RUN rm -f /etc/rhsm-host && \
-    #yum repolist --disablerepo=* && \
     subscription-manager repos --enable rhel-server-rhscl-7-rpms && \
     subscription-manager repos --enable rhel-7-server-optional-rpms && \
     yum update -y && \
@@ -61,8 +51,8 @@ RUN rm -f /etc/rhsm-host && \
 
 # Some GIT configuration command quite useful
 RUN /bin/bash -c "if [[ -v NEEDED_GIT_PROXY ]]; then git config --global http.proxy $NEEDED_GIT_PROXY; fi"
-RUN git config --global https.postBuffer 123289600
-RUN git config --global http.sslverify false
+RUN git config --global https.postBuffer 123289600 && \
+    git config --global http.sslverify false
 
 RUN wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
          http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm \ 
@@ -84,26 +74,27 @@ RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
     ./scripts/apply_vpp_patches.sh
 
 RUN make install-dep build-release -C vpp/
+
 #---------------------------------------------------------------------
 # TARGET IMAGE
 #---------------------------------------------------------------------
-FROM registry.access.redhat.com/ubi7/ubi:latest as vpp-upg
+FROM registry.access.redhat.com/ubi7/ubi:latest as oai-upf-vpp
 
 # We install some debug tools for the moment in addition of mandatory libraries
 RUN yum repolist --disablerepo=* && \
     yum update -y && \
-    #yum install -y --enablerepo="ubi-7-codeready-builder" \
     yum install -y \
-    net-tools \
-    iputils \
-    tshark \
-    iproute \
-    wget \
-  && rm -rf /var/lib/apt/lists/*
-
-RUN wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
-         http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm \
-         && rpm -i *.rpm && rm *.rpm && yum remove -y wget
+      net-tools \
+      iputils \
+      tshark \
+      iproute \
+      wget && \
+    wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
+         http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm && \
+    rpm -i *.rpm && \
+    rm *.rpm && \
+    yum remove -y wget && \
+    rm -rf /var/lib/apt/lists/*
 
 WORKDIR /openair-upf/bin
 COPY --from=vpp-upg-builder /vpp-upf/scripts/entrypoint.sh .
@@ -128,6 +119,4 @@ COPY --from=vpp-upg-builder /vpp-upg/scripts/run.sh  .
 EXPOSE 8085/udp 2152/udp
 
 ENTRYPOINT ["/openair-upg/bin/entrypoint.sh"]
-
 CMD ["/openair-upf/run.sh"]
-

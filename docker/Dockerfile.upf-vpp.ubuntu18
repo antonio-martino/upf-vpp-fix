@@ -20,7 +20,6 @@
 FROM ubuntu:18.04 AS vpp-upf-builder
 
 ARG NEEDED_GIT_PROXY
-
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Installing hyperscan library for upf plugin
@@ -37,9 +36,9 @@ RUN apt update && \
 
 
 # Some GIT configuration commands quite useful
-#RUN /bin/bash -c "if [[ -v NEEDED_GIT_PROXY ]]; then git config --global http.proxy $NEEDED_GIT_PROXY; fi"
-RUN git config --global https.postBuffer 123289600
-RUN git config --global http.sslverify false
+RUN /bin/bash -c "if [[ -v NEEDED_GIT_PROXY ]]; then git config --global http.proxy $NEEDED_GIT_PROXY; fi"
+RUN git config --global https.postBuffer 123289600 && \
+    git config --global http.sslverify false
 
 WORKDIR /vpp-upf
 COPY scripts/ /vpp-upf/scripts
@@ -67,9 +66,10 @@ RUN make install-dep build-release -C vpp
 #---------------------------------------------------------------------
 # TARGET IMAGE
 #---------------------------------------------------------------------
-FROM ubuntu:bionic as vpp-upg
+FROM ubuntu:bionic as oai-upf-vpp
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Europe/Paris
+
 RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes && \
     DEBIAN_FRONTEND=noninteractive apt-get install --yes \
@@ -104,6 +104,4 @@ COPY --from=vpp-upf-builder /vpp-upf/scripts/run.sh  /openair-upf/run.sh
 #EXPOSE 8085/udp 2152/udp
 
 ENTRYPOINT ["/openair-upf/bin/entrypoint.sh"]
-
 CMD ["/openair-upf/run.sh"]
-
