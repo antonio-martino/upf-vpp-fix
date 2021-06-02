@@ -18,13 +18,18 @@ $ git checkout vpp-upf
 ### Install VPP-UPF software dependencies
 
 ```bash
-ubuntu@test-upf:~$ cd oai-cn5g-upf-vpp/
-ubuntu@test-upf:~/oai-cn5g-upf-vpp$ cd ./build/scripts
-ubuntu@test-upf:~/oai-cn5g-upf-vpp/build/scripts$ ./build_vpp_upf -I -f
+$ cd oai-cn5g-upf-vpp/
+/oai-cn5g-upf-vpp$ cd ./build/scripts
+/oai-cn5g-upf-vpp/build/scripts$ ./build_vpp_upf -I -f
 ```
 
 ### Build VPP-UPF 
 
 ```bash
-ubuntu@test-upf:~/oai-cn5g-upf-vpp/build/scripts$ ./build_vpp_upf -c -V -b Debug 
+/oai-cn5g-upf-vpp/build/scripts$ ./build_vpp_upf -c -V 
+```
+
+### Wipe VPP source
+```bash
+/oai-cn5g-upf-vpp/build/scripts$ ./build_vpp_upf -w
 ```

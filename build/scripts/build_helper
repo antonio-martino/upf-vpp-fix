@@ -24,7 +24,7 @@
 # author Laurent Thomas, Lionel GAUTHIER, Rohan KHARADE
 #
 #######################################
-SUPPORTED_DISTRO="Ubuntu 18.04, Ubuntu 20.04, CentOS 7, RHEL 7"
+SUPPORTED_DISTRO="Ubuntu 18.04, Ubuntu 20.04"
 #SUPPORTED_DISTRO="Ubuntu 18.04, Ubuntu 20.04, CentOS 7, RHEL 7"
 #SUPPORTED_DISTRO="Ubuntu 18.04"
 if [ ! -f /etc/os-release ]; then
@@ -137,43 +137,6 @@ check_supported_distribution() {
     return 1
 }
 
-###########################
-# Cleaners
-###########################
-
-#-------------------------------------------------------------------------------
-clean_kernel() {
-  $SUDO modprobe ip_tables
-  $SUDO modprobe x_tables
-  $SUDO iptables -P INPUT ACCEPT
-  $SUDO iptables -F INPUT
-  $SUDO iptables -P OUTPUT ACCEPT
-  $SUDO iptables -F OUTPUT
-  $SUDO iptables -P FORWARD ACCEPT
-  $SUDO iptables -F FORWARD
-  $SUDO iptables -t nat -F
-  $SUDO iptables -t mangle -F
-  $SUDO iptables -t filter -F
-  $SUDO iptables -t raw -F
-  echo_info "Flushed iptables"
-}
-
-
-#-------------------------------------------------------------------------------
-disable_ipv6() {
-  $SUDO sysctl -w net.ipv6.conf.all.disable_ipv6=1
-}
-
-
-#-------------------------------------------------------------------------------
-# Compare two versions of software. Returns true if $version is greater than $req_version
-# arg1 = version
-# arg2 = req_version
-#
-function version_gt() { 
-  test "$(printf '%s\n' "$@" | sort -V | head -n 1)" != "$1"; 
-}
-
 
 ###################################
 # Compilers
@@ -202,98 +165,15 @@ function list_include_item {
 compilations() {
   echo_info "Compilation log for $1 is here: $dlog/$2.txt"
   cd $OPENAIRCN_DIR/$1/
-  if [ "a$4" == "a1" ]; then
-    set -o pipefail
     {
-      rm -f $1
-      make $make_args build $4
-    } | tee $dlog/$2.txt
-  else
-    {
-      rm -f $1
-      make $make_args build $4 
-    } > $dlog/$2.txt 2>&1
-  fi
-  if [ $? == 0 -a -s $1 ] ; then
-     echo_success "$2 compiled"
-     return 0
-  else
-     echo_error "$2 compilation failed"
-     return 1
-  fi
-}
-
-###################################
-# make test
-###################################
-
-# arg 1 Build directory OPENAIRCN_DIR/build/?/build
-# arg 2 Executable target name
-# arg 3 Executable name (no path)
-# arg 4 Verbose         (1 or 0)
-make_test() {
-  echo_success "unit tests start"
-  cd $OPENAIRCN_DIR/build/$1/build
-  if [ "a$4" == "a1" ]; then
-    {
-      make test ARGS="-V"
-    } | tee $dlog/$2_test.txt
-  else
-    {
-      make test
-    } > $dlog/$2_test.txt 2>&1
-  fi
-  echo_success "unit tests end"
-}
-
-#-------------------------------------------------------------------------------
-# arg1 is package name
-test_install_package() {
-  # usage: test_install_package package_name
- if [ $# -eq 1 ]; then
-   dpkg -s "$1" > /dev/null 2>&1 && {
-          echo "$1 is installed."
-      } || {
-      echo "$1 is not installed."
-      $SUDO apt-get install --force-yes $1
+      make build
+      if grep -q "@@ Installing vpp @@" "/home/rohan/gitrepo/oai-cn5g-upf-vpp/build/log/vpp.txt" ; then
+        echo_success "##### VPP Compiled Successfully #####"
+      else
+        echo_error "##### VPP not compiled #####"
+      fi
     }
-  fi
 }
-
-
-#-------------------------------------------------------------------------------
-update_package_db() {
-  if [ ! -f /tmp/no_more_update_package_db ]; then
-    $SUDO $INSTALLER update
-    [[ $? -ne 0 ]] && return $?
-    touch /tmp/no_more_update_package_db
-    [[ $? -ne 0 ]] && return $?
-  else
-    let elapsed_time=$(expr `date +%s` - `stat -c %Y /tmp/no_more_update_package_db`)
-    if [ $elapsed_time -gt 3600 ]; then
-      $SUDO $INSTALLER update
-      [[ $? -ne 0 ]] && return $?
-      touch /tmp/no_more_update_package_db
-      [[ $? -ne 0 ]] && return $?
-    fi
-  fi
-  return 0
-}
-
-#-------------------------------------------------------------------------------
-check_enable_epel_repos() {
-  # on Enterprise Linuxes, ensure EPEL repos are installed
-  # (provides: libidn2-devel, vconfig, iperf, phpMyAdmin, dkms, ...)
-  if [[ "$OS_DISTRO" == "rhel" ]] || [[ "$OS_DISTRO" == "centos" ]]; then
-    if rpm -q epel-release > /dev/null; then
-      echo "EPEL repos already present. Good."
-    else
-      echo "EPEL repos not present. Installing them."
-      $SUDO $INSTALLER install $OPTION https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-    fi
-  fi
-}
-
 
 ################################
 # set_openair_env

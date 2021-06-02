@@ -106,9 +106,9 @@ install_dep(){
     GIT_BRANCH=stable/2101
     pushd $OPENAIRCN_DIR/
     git clone -b $GIT_BRANCH $GIT_URL
-    echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes
-    echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes
-    cd vpp && git checkout -b downstream && make install-ext-dep
+#    echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes
+#    echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes
+    cd vpp && make install-ext-dep
     return 0
 }
 
@@ -134,7 +134,7 @@ add_Travelping_upf_plugin(){
 
 apply_patches(){
   echo_info "Applying patches to VPP UPG"
-  cp -r $OPENAIRCN_DIR/docker/patches/* $OPENAIRCN_DIR/vpp/patches
+  cp -r $OPENAIRCN_DIR/scripts/patches/* $OPENAIRCN_DIR/vpp/patches
   cd $OPENAIRCN_DIR/vpp/patches
   find . -iname '*.patch' -execdir sh -c 'patch -p1 -N -d $OPENAIRCN_DIR/vpp/ < $0' {} \;
 }
@@ -142,7 +142,8 @@ apply_patches(){
 #-------------------------------------------------------------------------------
 vpp_upf_init(){
   echo_info "VPP UPG initializing"
-  cp $OPENAIRCN_DIR/docker/configs/startup_debug.conf  $OPENAIRCN_DIR/vpp
-  cp $OPENAIRCN_DIR/docker/configs/run.sh  $OPENAIRCN_DIR/vpp
-  cp $OPENAIRCN_DIR/vpp/build-root/install-vpp_debug-native/vpp/lib/ /usr/lib/x86_64-linux-gnu/vpp_plugins/
+  cp $OPENAIRCN_DIR/scripts/upf_conf/*  $OPENAIRCN_DIR/vpp
+  cp $OPENAIRCN_DIR/scripts/run.sh  $OPENAIRCN_DIR/vpp
+  echo_info "Installing VPP"
+  sudo cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp_debug-native/vpp/lib/ /usr/lib/x86_64-linux-gnu/vpp_plugins/
 }

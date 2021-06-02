@@ -44,7 +44,7 @@ function help()
   echo_error " "
   echo_error "Options:"
   echo_error "Mandatory arguments to long options are mandatory for short options too."
-  echo_error "  -b, --build-type                          Build type as defined in Makefile, allowed values are: Debug Release RelWithDebInfo MinSizeRel"
+#  echo_error "  -b, --build-type                          Build type as defined in Makefile, allowed values are: Debug Release"
   echo_error "  -c, --clean                               Clean the build generated files: config, object, executable files (build from scratch)"
   echo_error "  -f, --force                               No interactive script for installation of software packages."
   echo_error "  -h, --help                                Print this help."
@@ -183,7 +183,6 @@ function main()
 
   cd ./vpp
   add_Travelping_upf_plugin
-  vpp_upf_init
   compilations vpp vpp $OPENAIRCN_DIR/vpp $verbose
   vpp_upf_init
   ret=$?;[[ $ret -ne 0 ]] && return $ret
