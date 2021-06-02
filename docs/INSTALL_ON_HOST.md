@@ -1,5 +1,5 @@
 
-# VPP-UPF Installation
+# VPP-UPF Native Installation
 
 Tested and validated on Ubuntu Bionic arch amd64.
 
@@ -10,7 +10,7 @@ $ git clone https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp.git
 
 $ cd oai-cn5g-upf-vpp
 
-$ git checkout vpp-upf
+$ git checkout develop
 ```
 
 ## Install VPP-UPF
