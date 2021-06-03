@@ -28,7 +28,7 @@
 #---------------------------------------------------------------------
 # BUILDER IMAGE
 #---------------------------------------------------------------------
-FROM registry.access.redhat.com/ubi7/ubi:latest AS vpp-upg-builder
+FROM registry.access.redhat.com/ubi7/ubi:latest AS vpp-upf-builder
 
 ARG NEEDED_GIT_PROXY
 
@@ -80,6 +80,7 @@ RUN make install-dep build-release -C vpp/
 # TARGET IMAGE
 #---------------------------------------------------------------------
 FROM registry.access.redhat.com/ubi7/ubi:latest as oai-upf-vpp
+ENV TZ=Europe/Paris
 
 # We install some debug tools for the moment in addition of mandatory libraries
 RUN yum repolist --disablerepo=* && \
@@ -88,6 +89,7 @@ RUN yum repolist --disablerepo=* && \
       net-tools \
       iputils \
       tshark \
+      tzdata\
       iproute \
       wget && \
     wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
@@ -98,26 +100,26 @@ RUN yum repolist --disablerepo=* && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /openair-upf/bin
-COPY --from=vpp-upg-builder /vpp-upf/scripts/entrypoint.sh .
-COPY --from=vpp-upg-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp .
-COPY --from=vpp-upg-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl .
+COPY --from=vpp-upf-builder /vpp-upf/scripts/entrypoint.sh .
+COPY --from=vpp-upf-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp .
+COPY --from=vpp-upf-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl .
 
 WORKDIR /openair-upf/etc
-COPY --from=vpp-upg-builder /vpp-upf/scripts/upg_conf/init.conf .
-COPY --from=vpp-upg-builder /vpp-upf/scripts/upg_conf/startup_debug.conf .
+COPY --from=vpp-upf-builder /vpp-upf/scripts/upf_conf/init.conf .
+COPY --from=vpp-upf-builder /vpp-upf/scripts/upf_conf/startup_debug.conf .
 
 WORKDIR /usr/lib64
-COPY --from=vpp-upg-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/ .
+COPY --from=vpp-upf-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/ .
 
 RUN ldconfig
 
 RUN groupadd vpp
 
 WORKDIR /openair-upf
-COPY --from=vpp-upg-builder /vpp-upg/scripts/run.sh  .
+COPY --from=vpp-upf-builder /vpp-upf/scripts/run.sh  .
 
 #expose
 EXPOSE 8085/udp 2152/udp
 
-ENTRYPOINT ["/openair-upg/bin/entrypoint.sh"]
+ENTRYPOINT ["/openair-upf/bin/entrypoint.sh"]
 CMD ["/openair-upf/run.sh"]
