@@ -59,7 +59,14 @@ The OpenAirInterface CN UPF software is composed of the following parts:
 
 <pre>
 openair-cn5g-upf-vpp
-├── ci-scripts:    Directory containing the script files for CI framework.
-└── src:           Source files of UPF.
-    ├── common:    Common header files
+├── build
+│   └── scripts
+├── ci-scripts
+├── docker
+├── docs
+│   └── images
+└── scripts
+    ├── patches
+    ├── tests
+    └── upf_conf
 </pre>
