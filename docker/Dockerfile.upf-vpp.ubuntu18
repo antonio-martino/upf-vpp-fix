@@ -39,6 +39,7 @@ RUN apt update && \
     DEBIAN_FRONTEND=noninteractive apt-get install --yes \
         git \
         sudo \
+        python3 \
         wget \
         make \
         build-essential \
