@@ -1,4 +1,4 @@
-#!/bin/sh -x
+#!/bin/bash
 
 if [ $(id -u) -ne 0 ]; then
     exec sudo -E "$0" "$@"
@@ -25,10 +25,11 @@ while getopts ":r" opt; do
 	    ;;
     esac
 done
+
 shift $((OPTIND-1))
 
 if test -z "$1"; then
-    $APP $ARGS
+    $APP $ARGS &
 elif test "$1" = "debug"; then
     shift
     gdb -ex 'set print pretty on' -ex 'run' --args $APP $ARGS $@
@@ -36,4 +37,12 @@ else
     echo "$USAGE" >&2
     exit 1
 fi
+
+if [[ ${REGISTER_NRF} == "yes" ]];then
+    sleep 5
+    NRF_APP="$base/bin/nrf_client.py"
+    NRF_ARGS=" --nrf_ip="$NRF_IP_ADDR" --nrf_port="$NRF_PORT" --http_version="$HTTP_VERSION
+    python $NRF_APP $NRF_ARGS
+fi
+
 

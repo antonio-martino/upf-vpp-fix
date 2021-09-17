@@ -10,12 +10,19 @@
 set -euo pipefail
 
 CONFIG_DIR="/openair-upf/etc"
+SGI_IPV4=$(ifconfig $INTERFACE_SGI | grep "inet " | awk '{print $2}')
+ACCESS_IPV4=$(ifconfig $INTERFACE_ACCESS | grep "inet " | awk '{print $2}')
+CORE_IPV4=$(ifconfig $INTERFACE_CORE | grep "inet " | awk '{print $2}')
+
+N3_IPV4_ADDRESS_LOCAL=$(ifconfig $INTERFACE_ACCESS | grep "inet " | awk '{print $2}' | cut -d"." -f1-3)".202"
+N4_IPV4_ADDRESS_LOCAL=$(ifconfig $INTERFACE_CORE | grep "inet " | awk '{print $2}' | cut -d"." -f1-3)".202"
+N6_IPV4_ADDRESS_LOCAL=$(ifconfig $INTERFACE_SGI | grep "inet " | awk '{print $2}' | cut -d"." -f1-3)".202"
 
 ###############################
 # UPF Config
 ###############################
-
-for c in ${CONFIG_DIR}/*.conf; do
+array=(${CONFIG_DIR}/*.conf ${CONFIG_DIR}/*.json)
+for c in "${array[@]}"; do
     # grep variable names (format: ${VAR}) from template to be rendered
     VARS=$(grep -oP '@[a-zA-Z0-9_]+@' ${c} | sort | uniq | xargs)
     # create sed expressions for substituting each occurrence of ${VAR}
@@ -44,7 +51,6 @@ done
 # Near future we will have multiple interfaces (e.g. two n6 interface for edge computing case)
 # We define in this order in docker-compose -> it is alphabetical order
 #
-SGI_IPV4=$(ifconfig $INTERFACE_SGI | grep "inet " | awk '{print $2}')
 
 ip link set $INTERFACE_ACCESS down
 ip link set $INTERFACE_ACCESS name access
