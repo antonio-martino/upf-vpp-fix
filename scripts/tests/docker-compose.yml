@@ -198,7 +198,7 @@ services:
                 ipv4_address: 192.168.72.134
             public_net_sgi_lan:
                 ipv4_address: 192.168.73.134
-        entrypoint: /bin/bash -c "sleep infinity"
+        #entrypoint: /bin/bash -c "sleep infinity"
     oai-ext-dn:
         image: ubuntu:bionic
         privileged: true

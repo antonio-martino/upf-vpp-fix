@@ -35,20 +35,10 @@ logging.basicConfig(format='%(asctime)s] %(filename)s: %(levelname)s '
                            '- %(message)s', datefmt='%m/%d/%Y %I:%M:%S %p')
 
 class upf_profile(object):
-        def __init__(self, create_topo_log_level=None, fqdn = None, nrf_ip = None, nrf_port = None, http_version = None):
+        def __init__(self, nrf_ip = None, nrf_port = None, http_version = None):
             self.logger = logging.getLogger("upf")
             atexit.register(self.goodbye)  # register a message to print out when exit
-            if create_topo_log_level:
-                if create_topo_log_level   == 'debug':
-                    self.logger.setLevel(logging.DEBUG)
-                elif create_topo_log_level == 'info':
-                    self.logger.setLevel(logging.INFO)
-                elif create_topo_log_level == 'warn':
-                    self.logger.setLevel(logging.WARNING)
-                elif create_topo_log_level == 'error':
-                    self.logger.setLevel(logging.ERROR)
-                elif create_topo_log_level == 'critic':
-                    self.logger.setLevel(logging.CRITICAL)
+
             message = " NRF UPF client started "
             self.logger.info(message)
             #@@@@@@@@  Initialize arguments #@@@@@@@@ 
@@ -138,28 +128,38 @@ class upf_profile(object):
 if __name__ == '__main__':
         parser = argparse.ArgumentParser(
             description='Process commandline arguments and override configurations')
-        parser.add_argument('--log', metavar='[level]', action='store', type=str,
-                            required=False, default='debug',
-                            help='set the log level: debug, info (default), warning, error, critical. default = info')
-
-        parser.add_argument('--fqdn', metavar='[number]', action='store', type=str,
-                            required=False, default='oai-upf-vpp.org',
-                            help='set the fqdn for upf. default = oai-upf-vpp.org')
-
         parser.add_argument('--nrf_ip', metavar='[number]', action='store', type=str,
                             required=False, default='192.168.71.130',
                             help='set the nrf ip address. default = 192.168.71.130')
     
         parser.add_argument('--nrf_port', metavar='[number]', action='store', type=str,
                             required=False, default='8080',
-                            help='set the nrf ip address. default = 8080')
+                            help='set the nrf port. default = 8080')
                     
         parser.add_argument('--http_version', metavar='[number]', action='store', type=str,
                             required=False, default='2',
                             help='set the nrf ip address. default = 2')
         args = parser.parse_args()
 
-        nrf_client = upf_profile(args.log, args.fqdn, args.nrf_ip, args.nrf_port, args.http_version)
+        nrf_client = upf_profile(args.nrf_ip, args.nrf_port, args.http_version)
         nrf_client.display_upf_profile()
         nrf_client.trigger_nf_registration()
-()
+
+"""
+* Usage of nrf client -->
+
+        $ python nrf_client.py -h
+
+        usage: nrf_client.py [-h] [--nrf_ip [number]] [--nrf_port [number]]
+                            [--http_version [number]]
+
+        Process commandline arguments and override configurations
+
+        optional arguments:
+        -h, --help            show this help message and exit
+        
+        --nrf_ip [number]       set the nrf ip address. default = 192.168.71.130
+        --nrf_port [number]     set the nrf port. default = 8080
+        --http_version [number] set the nrf ip address. default = 2
+
+"""
