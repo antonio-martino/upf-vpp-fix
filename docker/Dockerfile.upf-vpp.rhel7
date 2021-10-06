@@ -91,13 +91,16 @@ RUN yum repolist --disablerepo=* && \
       tshark \
       tzdata\
       iproute \
-      wget && \
+      wget \
+      https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && \
     wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
          http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm && \
     rpm -i *.rpm && \
     rm *.rpm && \
     yum remove -y wget && \
     rm -rf /var/lib/apt/lists/*
+
+RUN yum install -y python-pip && pip install termcolor
 
 WORKDIR /openair-upf/bin
 COPY --from=vpp-upf-builder /vpp-upf/scripts/entrypoint.sh .
