@@ -4,4 +4,4 @@ For more details of the license, refer to [LICENSE](LICENSE) file in the same di
 
 However, it also includes OAI code or third party-software indicated below.
 
-* **`scripts/nrf_client.py`** is dstributed under `OAI Public License V1.1`.
+* **`src/nrf_client.py`** is dstributed under `OAI Public License V1.1`.

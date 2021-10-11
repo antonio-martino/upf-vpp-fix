@@ -75,10 +75,11 @@ openair-cn5g-upf-vpp
 │   └── scripts
 ├── ci-scripts
 ├── docker
+├── docker-compose
 ├── docs
 │   └── images
-└── scripts
-    ├── patches
-    ├── tests
-    └── upf_conf
+├── scripts
+│   ├── patches
+│   └── upf_conf
+└── src
 </pre>

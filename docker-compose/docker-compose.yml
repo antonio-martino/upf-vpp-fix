@@ -154,7 +154,7 @@ services:
             public_net_core:
                 ipv4_address: 192.168.71.133
     vpp-upf:
-        image: oai-upf-vpp:develop
+        image: oai-upf-vpp:latest
         privileged: true
         container_name: vpp-upf
         environment:
