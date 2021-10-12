@@ -18,7 +18,7 @@ services:
             timeout: 5s
             retries: 5
         networks:
-            public_net_core:
+            public_net_cp:
                 ipv4_address: 192.168.71.131
     oai-nrf:
         container_name: "oai-nrf"
@@ -31,7 +31,7 @@ services:
             - INSTANCE=0
             - PID_DIRECTORY=/var/run
         networks:
-            public_net_core:
+            public_net_cp:
                 ipv4_address: 192.168.71.130
         volumes:
             - ./nrf-healthcheck.sh:/openair-nrf/bin/nrf-healthcheck.sh
@@ -105,7 +105,7 @@ services:
             timeout: 15s
             retries: 5
         networks:
-            public_net_core:
+            public_net_cp:
                 ipv4_address: 192.168.71.132
     oai-smf:
         container_name: "oai-smf"
@@ -151,34 +151,30 @@ services:
              timeout: 5s
              retries: 5
         networks:
-            public_net_core:
+            public_net_cp:
                 ipv4_address: 192.168.71.133
     vpp-upf:
         image: oai-upf-vpp:latest
         privileged: true
         container_name: vpp-upf
         environment:
-            - NWI_CORE=core.oai.org
-            - NWI_ACCESS=access.oai.org
-            - NWI_SGI=sgi.oai.org
+            - NWI_N3=access.oai.org
+            - NWI_N6=core.oai.org
             - GW_ID=1
             - MNC03=95
             - MCC=208
             - REALM=3gppnetwork.org
             - NETWORK_UE_IP=12.1.1.0/24
-            - N3_IPV4_ADDRESS_REMOTE=192.168.72.141
-            - N3_IPV4_ADDRESS_LOCAL=192.168.72.202
-            - N4_IPV4_ADDRESS_REMOTE=192.168.71.133
-            - N4_IPV4_ADDRESS_LOCAL=192.168.71.202            
-            - N6_IPV4_ADDRESS_REMOTE=192.168.73.135
-            - N6_IPV4_ADDRESS_LOCAL=192.168.73.202
+            - N3_IPV4_ADDRESS_REMOTE=192.168.72.141 #   GNB  IP Address
+            - N4_IPV4_ADDRESS_REMOTE=192.168.71.133 #   SMF  IP Address
+            - N6_IPV4_ADDRESS_REMOTE=192.168.73.135 # EXT-DN IP Address
             - VPP_MAIN_CORE=0
             - VPP_CORE_WORKER=1
 #           - VPP_PLUGIN_PATH=/usr/lib64/vpp_plugins/                # RHEL7
             - VPP_PLUGIN_PATH=/usr/lib/x86_64-linux-gnu/vpp_plugins/ # Ubntu18.04
             - INTERFACE_ACCESS=eth0
             - INTERFACE_CORE=eth1
-            - INTERFACE_SGI=eth2
+            - INTERFACE_CP=eth2
             - NSSAI_SD_0=222
             - SST=123
             - DNN=default
@@ -192,11 +188,11 @@ services:
             timeout: 5s
             retries: 5
         networks:
-            public_net_core:
+            public_net_cp:
                 ipv4_address: 192.168.71.134
             public_net_access:
                 ipv4_address: 192.168.72.134
-            public_net_sgi_lan:
+            public_net_core:
                 ipv4_address: 192.168.73.134
     oai-ext-dn:
         image: ubuntu:bionic
@@ -210,11 +206,11 @@ services:
         depends_on:
             - vpp-upf
         networks:
-            public_net_sgi_lan:
+            public_net_core:
                 ipv4_address: 192.168.73.135
 networks:
-    public_net_core:
-        name: oai-public-core
+    public_net_cp:
+        name: oai-public-cp
         ipam:
             config:
                 - subnet: 192.168.71.0/24
@@ -227,10 +223,10 @@ networks:
                 - subnet: 192.168.72.0/24
         driver_opts:
             com.docker.network.bridge.name: "cn5g-access"
-    public_net_sgi_lan:
-        name: oai-public-sgi-lan
+    public_net_core:
+        name: oai-public-core
         ipam:
             config:
                 - subnet: 192.168.73.0/24
         driver_opts:
-            com.docker.network.bridge.name: "cn5g-sgi"
+            com.docker.network.bridge.name: "cn5g-core"
