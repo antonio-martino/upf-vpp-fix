@@ -39,13 +39,13 @@
 set -euo pipefail
 
 CONFIG_DIR="/openair-upf/etc"
-SGI_IPV4=$(ifconfig $INTERFACE_SGI | grep "inet " | awk '{print $2}')
+SGI_IPV4=$(ifconfig $INTERFACE_CORE | grep "inet " | awk '{print $2}')
 ACCESS_IPV4=$(ifconfig $INTERFACE_ACCESS | grep "inet " | awk '{print $2}')
-CORE_IPV4=$(ifconfig $INTERFACE_CORE | grep "inet " | awk '{print $2}')
+CORE_IPV4=$(ifconfig $INTERFACE_CP | grep "inet " | awk '{print $2}')
 
 N3_IPV4_ADDRESS_LOCAL=$(ifconfig $INTERFACE_ACCESS | grep "inet " | awk '{print $2}' | cut -d"." -f1-3)".202"
-N4_IPV4_ADDRESS_LOCAL=$(ifconfig $INTERFACE_CORE | grep "inet " | awk '{print $2}' | cut -d"." -f1-3)".202"
-N6_IPV4_ADDRESS_LOCAL=$(ifconfig $INTERFACE_SGI | grep "inet " | awk '{print $2}' | cut -d"." -f1-3)".202"
+N4_IPV4_ADDRESS_LOCAL=$(ifconfig $INTERFACE_CP | grep "inet " | awk '{print $2}' | cut -d"." -f1-3)".202"
+N6_IPV4_ADDRESS_LOCAL=$(ifconfig $INTERFACE_CORE | grep "inet " | awk '{print $2}' | cut -d"." -f1-3)".202"
 
 ###############################
 # UPF Config
@@ -82,18 +82,18 @@ done
 #
 
 ip link set $INTERFACE_ACCESS down
-ip link set $INTERFACE_ACCESS name access
-ip link set access up
+ip link set $INTERFACE_ACCESS name n3
+ip link set n3 up
+
+ip link set $INTERFACE_CP down
+ip link set $INTERFACE_CP name n4
+ip link set n4 up
 
 ip link set $INTERFACE_CORE down
-ip link set $INTERFACE_CORE name core
-ip link set core up
+ip link set $INTERFACE_CORE name n6
+ip link set n6 up
 
-ip link set $INTERFACE_SGI down
-ip link set $INTERFACE_SGI name sgi
-ip link set sgi up
-
-ip route add $NETWORK_UE_IP via $SGI_IPV4 dev sgi
+ip route add $NETWORK_UE_IP via $SGI_IPV4 dev n6
 
 echo "Done setting the configuration"
 
