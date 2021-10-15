@@ -27,6 +27,7 @@ import shutil
 import subprocess
 import sys
 import time
+from pcap_check import *
 
 logging.basicConfig(
     level=logging.DEBUG,
@@ -181,18 +182,39 @@ def checkDeployment(service, compose_file):
         subprocess_run_w_echo('sudo chmod 666 /tmp/ci-upf-vpp-sanity.pcap')
         subprocess_run_w_echo('cp /tmp/ci-upf-vpp-sanity.pcap archives')
 
+    upf_register = False
+    pfcp_association = False
+    if os.path.exists('./archives/ci-upf-vpp-sanity.pcap'):
+        res1 = check_if_upf_registers_to_nrf('./archives/ci-upf-vpp-sanity.pcap')
+        if res1['upf_nrf_reg_req'] and res1['upf_nrf_reg_res']:
+            logging.debug('UPF did register at NRF')
+            upf_register = True
+        else:
+            logging.error('UPF did NOT register at NRF')
+        res2 = check_pcfp_association('./archives/ci-upf-vpp-sanity.pcap')
+        if res2['pfcp_ass_req'] and res2['pfcp_ass_res']:
+            logging.debug('PCFP association b/w SMF and UPF was successful')
+            pfcp_association = True
+        else:
+            logging.error('PCFP association b/w SMF and UPF failed')
+
     os.chdir('docker-compose')
     if not os.path.exists('./ci-' + compose_file):
         return
 
     cmd = 'docker-compose -p vpp-sanity -f ./ci-' + compose_file + ' ps -a'
     res = subprocess.check_output(cmd, shell=True, universal_newlines=True)
+    healthy_cnt = 0
     for line in res.split('\n'):
         result = re.search('Up.*healthy', line)
         if result is not None:
             subprocess_run_w_echo('docker logs ' + line.split(' ')[0] + ' > ../archives/' + line.split(' ')[0] + '.log 2>&1')
+            healthy_cnt += 1
 
-    subprocess_run_w_echo('echo "SANITY-CHECK-DEPLOYMENT: OK" > ../archives/deployment_status.log')
+    if upf_register and (healthy_cnt == 5):
+        subprocess_run_w_echo('echo "SANITY-CHECK-DEPLOYMENT: OK" > ../archives/deployment_status.log')
+    else:
+        subprocess_run_w_echo('echo "SANITY-CHECK-DEPLOYMENT: KO" > ../archives/deployment_status.log')
 
 def subprocess_run_w_echo(cmd):
     logging.debug(cmd)

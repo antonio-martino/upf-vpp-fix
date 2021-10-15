@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import subprocess
+from pcap_check import *
 
 class HtmlReport():
 	def __init__(self):
@@ -693,6 +694,28 @@ class HtmlReport():
 		self.addImageRow('oai_smf')
 		self.addImageRow('oai_upf_vpp')
 		self.file.write('  </table>\n')
+
+		if os.path.isfile(cwd + '/archives/ci-upf-vpp-sanity.pcap'):
+			res1 = check_if_upf_registers_to_nrf('./archives/ci-upf-vpp-sanity.pcap')
+			res2 = check_pcfp_association('./archives/ci-upf-vpp-sanity.pcap')
+			self.file.write('  <br>\n')
+			self.file.write('  <table class="table-bordered" width = "90%" align = "center" border = 1>\n')
+			self.file.write('     <tr bgcolor = "#33CCFF" >\n')
+			self.file.write('       <th>Test Name</th>\n')
+			self.file.write('       <th>Test Status</th>\n')
+			self.file.write('       <th>Test Details</th>\n')
+			self.file.write('     </tr>\n')
+			self.file.write(self.addSectionRow('UPF registration to NRF'))
+			self.file.write(self.addDetailsRow('UPF Request', res1['upf_nrf_reg_req'], 'n/a'))
+			self.file.write(self.addDetailsRow('NRF Answer', res1['upf_nrf_reg_res'], 'UPF_FQDN   = ' + res1['upf_nrf_fqdn']))
+			self.file.write(self.addSectionRow('PFCP Association'))
+			self.file.write(self.addDetailsRow('SMF Request', res2['pfcp_ass_req'], 'PFCP IPv4  = ' + res2['pfcp_ass_ipv4']))
+			details  = 'FQDN       = ' + res2['pfcp_ass_upf_fqdn'] + '\n'
+			details += 'Entreprise = ' + res2['pfcp_ass_entreprise'] + '\n'
+			details += 'Build      = ' + res2['pfcp_ass_build_str']
+			self.file.write(self.addDetailsRow('UPF Answer', res2['pfcp_ass_res'], details))
+			self.file.write('  </table>\n')
+
 		self.file.write('  </div>\n')
 
 	def addImageRow(self, imageInfoPrefix):
@@ -741,6 +764,25 @@ class HtmlReport():
 			self.file.write('       <td>' + createDate + '</td>\n')
 			self.file.write('       <td>' + size + '</td>\n')
 			self.file.write('     </tr>\n')
+
+	def addSectionRow(self, sectionName):
+		sectionRow = ''
+		sectionRow += '     <tr bgcolor = "LightGray">\n'
+		sectionRow += '       <td align = "center" colspan = "3">' + sectionName + '</td>\n'
+		sectionRow += '     </tr>\n'
+		return sectionRow
+
+	def addDetailsRow(self, testName, status, details):
+		detailsRow = ''
+		detailsRow += '     <tr>\n'
+		detailsRow += '       <td>' + testName + '</td>\n'
+		if status:
+			detailsRow += '       <td bgcolor = "Green"><font color="white"><b>OK</b></font></td>\n'
+		else:
+			detailsRow += '       <td bgcolor = "Red"><font color="white"><b>KO</b></font></td>\n'
+		detailsRow += '       <td><pre>'+ details + '</td>\n'
+		detailsRow += '     </tr>\n'
+		return detailsRow
 
 	def testSummaryFooter(self):
 		self.file.write('  <br>\n')
