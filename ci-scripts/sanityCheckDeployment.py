@@ -162,18 +162,28 @@ def undeployObject(service, compose_file):
         return
 
     os.chdir('docker-compose')
-    subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./ci-' + compose_file + ' down')
+    if not os.path.exists('./ci-' + compose_file):
+        subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./ci-' + compose_file + ' down')
+    else:
+        subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./' + compose_file + ' down')
+
+    if os.path.exists('/tmp/ci-upf-vpp-sanity.pcap'):
+        subprocess_run_w_echo('sudo rm -f /tmp/ci-upf-vpp-sanity.pcap')
 
 def checkDeployment(service, compose_file):
     logging.info ('Performing Check')
-    subprocess_run_w_echo('sudo chmod 666 /tmp/ci-upf-vpp-sanity.pcap')
+
     if not os.path.isdir('./archives'):
         subprocess_run_w_echo('mkdir -p ./archives')
 
     if os.path.exists('/tmp/ci-upf-vpp-sanity.pcap'):
         subprocess_run_w_echo('cp /tmp/ci-upf-vpp-sanity.pcap archives')
+        subprocess_run_w_echo('sudo chmod 666 /tmp/ci-upf-vpp-sanity.pcap')
 
     os.chdir('docker-compose')
+    if not os.path.exists('./ci-' + compose_file):
+        return
+
     cmd = 'docker-compose -p vpp-sanity -f ./ci-' + compose_file + ' ps -a'
     res = subprocess.check_output(cmd, shell=True, universal_newlines=True)
     for line in res.split('\n'):
