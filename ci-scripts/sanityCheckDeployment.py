@@ -99,6 +99,7 @@ def deployObject(service, tag, compose_file):
     if not os.path.exists('./ci-' + compose_file):
         logging.debug('cp ./' + compose_file + ' ./ci-' + compose_file)
         shutil.copyfile('./' + compose_file, './ci-' + compose_file)
+        subprocess_run_w_echo('sed -i -e \'s@container_name: "@container_name: "ci-@\' ./ci-' + compose_file)
     expect_healthy = 0
     nb_healthy = 0
     cnt = 0
@@ -162,7 +163,7 @@ def undeployObject(service, compose_file):
         return
 
     os.chdir('docker-compose')
-    if not os.path.exists('./ci-' + compose_file):
+    if os.path.exists('./ci-' + compose_file):
         subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./ci-' + compose_file + ' down')
     else:
         subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./' + compose_file + ' down')
@@ -177,8 +178,8 @@ def checkDeployment(service, compose_file):
         subprocess_run_w_echo('mkdir -p ./archives')
 
     if os.path.exists('/tmp/ci-upf-vpp-sanity.pcap'):
-        subprocess_run_w_echo('cp /tmp/ci-upf-vpp-sanity.pcap archives')
         subprocess_run_w_echo('sudo chmod 666 /tmp/ci-upf-vpp-sanity.pcap')
+        subprocess_run_w_echo('cp /tmp/ci-upf-vpp-sanity.pcap archives')
 
     os.chdir('docker-compose')
     if not os.path.exists('./ci-' + compose_file):

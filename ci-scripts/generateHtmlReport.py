@@ -698,19 +698,19 @@ class HtmlReport():
 	def addImageRow(self, imageInfoPrefix):
 		cwd = os.getcwd()
 		if imageInfoPrefix == 'oai_amf':
-			containerName = 'oai-amf'
+			containerName = 'ci-oai-amf'
 			tagPattern = 'OAI_AMF_TAG'
 		if imageInfoPrefix == 'oai_smf':
-			containerName = 'oai-smf'
+			containerName = 'ci-oai-smf'
 			tagPattern = 'OAI_SMF_TAG'
 		if imageInfoPrefix == 'oai_nrf':
-			containerName = 'oai-nrf'
+			containerName = 'ci-oai-nrf'
 			tagPattern = 'OAI_NRF_TAG'
 		if imageInfoPrefix == 'oai_upf_vpp':
-			containerName = 'vpp-upf'
+			containerName = 'ci-vpp-upf'
 			tagPattern = 'OAI_UPF_VPP_TAG'
 		if imageInfoPrefix == 'mysql':
-			containerName = imageInfoPrefix
+			containerName = 'ci-mysql'
 			tagPattern = 'MYSQL_TAG'
 		if os.path.isfile(cwd + '/archives/' + imageInfoPrefix + '_image_info.log'):
 			usedTag = ''
