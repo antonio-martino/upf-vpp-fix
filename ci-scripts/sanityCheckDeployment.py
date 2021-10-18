@@ -91,6 +91,7 @@ def deployObject(service, tag, compose_file):
 
     if service == 'gnbsim-vpp':
         logging.info ('Not available for the moment')
+        time.sleep(10)
         return
 
     if not os.path.isdir('./archives'):
@@ -152,6 +153,9 @@ def deployObject(service, tag, compose_file):
                 nb_healthy += 1
     if nb_healthy == expect_healthy:
         logging.info('OK')
+        # Adding a tempo for VPP-UPF to be fully ready
+        if service == 'vpp-upf':
+            time.sleep(10)
     elif cnt > 50:
         logging.error('KO')
         sys.exit(-1)
