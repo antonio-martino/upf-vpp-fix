@@ -1,6 +1,6 @@
 # RELEASE NOTES: #
 
-## v1.2.0 -- September 2021 ##
+## v1.2.0 -- October 2021 ##
 
 * Initial Public Release
 * Full support for Ubuntu18 and RHEL7
