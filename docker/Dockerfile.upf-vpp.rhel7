@@ -74,8 +74,8 @@ RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
     mv upg-vpp/vpp.spec / && \
     ./scripts/apply_vpp_patches.sh
 
-RUN make install-dep build-release -C vpp/
-
+RUN make install-dep -C vpp/
+RUN make build-release -C vpp/
 #---------------------------------------------------------------------
 # TARGET IMAGE
 #---------------------------------------------------------------------
