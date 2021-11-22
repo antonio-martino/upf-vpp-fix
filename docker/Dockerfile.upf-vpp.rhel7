@@ -91,6 +91,7 @@ RUN yum repolist --disablerepo=* && \
       tshark \
       tzdata\
       iproute \
+      numactl-devel \
       wget \
       https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && \
     wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
