@@ -97,6 +97,7 @@ RUN apt-get update && \
         python-pip \
         libcurl4-openssl-dev \
         libssl-dev \
+        libnuma1 \
   && rm -rf /var/lib/apt/lists/*
 RUN pip install pycurl termcolor
 
