@@ -167,7 +167,7 @@ compilations() {
   cd $OPENAIRCN_DIR/$1/
     {
       make build
-      if grep -q "@@ Installing vpp @@" "/home/rohan/gitrepo/oai-cn5g-upf-vpp/build/log/vpp.txt" ; then
+      if grep -q "@@ Installing vpp @@" "$dlog/$2.txt" ; then
         echo_success "##### VPP Compiled Successfully #####"
       else
         echo_error "##### VPP not compiled #####"
