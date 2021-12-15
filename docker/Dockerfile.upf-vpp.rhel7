@@ -64,10 +64,8 @@ COPY . .
 
 # Applying vpp patches
 RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
-    git clone https://github.com/travelping/upg-vpp.git && \
-    # For the moment let us fix a given commit
+    git clone -b stable/1.2 https://github.com/travelping/upg-vpp.git && \
     cd upg-vpp && \
-    git checkout -f 1f047425c5c99db44c2e599ad1dfd767d426cce8 && \
     cd .. && \
     mv upg-vpp/upf/ vpp/src/plugins/ && \
     mv upg-vpp/vpp-patches/* scripts/patches/ && \
