@@ -32,8 +32,12 @@ FROM registry.access.redhat.com/ubi7/ubi:latest AS vpp-upf-builder
 
 ARG NEEDED_GIT_PROXY
 
-COPY tmp/ca/redhat-uep.pem /etc/rhsm/ca
-COPY tmp/entitlement/*.pem /etc/pki/entitlement
+# Copy the entitlements
+COPY ./etc-pki-entitlement /etc/pki/entitlement
+
+# Copy the subscription manager configurations
+COPY ./rhsm-conf /etc/rhsm
+COPY ./rhsm-ca /etc/rhsm/ca
 
 RUN rm -f /etc/rhsm-host && \
     subscription-manager repos --enable rhel-server-rhscl-7-rpms && \
@@ -64,10 +68,8 @@ COPY . .
 
 # Applying vpp patches
 RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
-    git clone https://github.com/travelping/upg-vpp.git && \
-    # For the moment let us fix a given commit
+    git clone -b stable/1.2 https://github.com/travelping/upg-vpp.git && \
     cd upg-vpp && \
-    git checkout -f 1f047425c5c99db44c2e599ad1dfd767d426cce8 && \
     cd .. && \
     mv upg-vpp/upf/ vpp/src/plugins/ && \
     mv upg-vpp/vpp-patches/* scripts/patches/ && \
@@ -91,6 +93,7 @@ RUN yum repolist --disablerepo=* && \
       tshark \
       tzdata\
       iproute \
+      numactl-devel \
       wget \
       https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && \
     wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
