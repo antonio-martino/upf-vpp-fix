@@ -260,7 +260,7 @@ pipeline {
     }
     stage('Testing whole 5g Core Network Functions') {
       parallel {
-        stage ('Testing the tutorial') {
+        stage ('Testing the tutorials') {
           steps {
             script {
               gitlabCommitStatus(name: "Test tutorials") {
