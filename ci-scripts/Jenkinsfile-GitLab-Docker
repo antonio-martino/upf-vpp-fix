@@ -230,21 +230,23 @@ pipeline {
       steps {
         lock(params.SanityCheckDockerContainers) {
           script {
-            sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --service mysql'
-            // NRF SHALL BE DEPLOYED BEFORE UPF-VPP
-            sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --service oai-nrf'
-            sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --service vpp-upf --upf_tag ' + upf_tag
-            // SMF is dependant on AMF and EXT-DN: they will be deploy as well
-            sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --service oai-smf'
-            // GNB SIM as RAN emulator
-            sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --docker_compose docker-compose-gnbsim.yaml --service gnbsim-vpp'
+            gitlabCommitStatus(name: "Sanity Check Deployment") {
+              sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --service mysql'
+              // NRF SHALL BE DEPLOYED BEFORE UPF-VPP
+              sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --service oai-nrf'
+              sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --service vpp-upf --upf_tag ' + upf_tag
+              // SMF is dependant on AMF and EXT-DN: they will be deploy as well
+              sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --service oai-smf'
+              // GNB SIM as RAN emulator
+              sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Deploy --docker_compose docker-compose-gnbsim.yaml --service gnbsim-vpp'
 
-            // Check if deployment is OK
-            sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Check --service all'
+              // Check if deployment is OK
+              sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode Check --service all'
 
-            // Undeploy once OK
-            sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode UnDeploy --docker_compose docker-compose-gnbsim.yaml --service gnbsim-vpp'
-            sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode UnDeploy --service all'
+              // Undeploy once OK
+              sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode UnDeploy --docker_compose docker-compose-gnbsim.yaml --service gnbsim-vpp'
+              sh 'python3 ./ci-scripts/sanityCheckDeployment.py --mode UnDeploy --service all'
+            }
           }
         }
       }
@@ -262,7 +264,7 @@ pipeline {
           steps {
             script {
               gitlabCommitStatus(name: "Test tutorials") {
-                localStatus = build job: OAI-CN5G-Tutorials-Check,
+                localStatus = build job: 'OAI-CN5G-Tutorials-Check',
                   parameters: [
                     string(name: 'UPF_VPP_TAG', value: String.valueOf(upf_tag)),
                     string(name: 'UPF_VPP_BRANCH', value: String.valueOf(upf_branch))
@@ -281,7 +283,7 @@ pipeline {
           post {
             always {
               script {
-                copyArtifacts(projectName: OAI-CN5G-Tutorials-Check,
+                copyArtifacts(projectName: 'OAI-CN5G-Tutorials-Check',
                               filter: '*_results_oai_cn5g*.html',
                               selector: lastCompleted())
               }
