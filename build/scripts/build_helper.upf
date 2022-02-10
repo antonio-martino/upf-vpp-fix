@@ -51,15 +51,11 @@ check_install_vpp_upf_deps() {
   check_supported_distribution
   [[ $? -ne 0 ]] && return $?
 
-  # prevent lock on /var/lib/dpkg/lock
-  if [[ $OS_DISTRO == "ubuntu" ]]; then
-    #$SUDO systemctl mask apt-daily.service
-    #$SUDO systemctl mask apt-daily.timer
-    #$SUDO systemctl mask apt-daily-upgrade.service
-    #$SUDO systemctl mask apt-daily-upgrade.timer
-    $SUDO sed -i 's/1/0/g' /etc/apt/apt.conf.d/10periodic
+  if [[ $OS_RELEASE == "20.04" ]]; then
+      TZ=Europe/Paris
+      ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
   fi
-
+  
   # Compilers, generators, ...
   if [[ $OS_DISTRO == "ubuntu" ]]; then
     PACKAGE_LIST="\
@@ -83,7 +79,7 @@ check_install_vpp_upf_deps() {
     echo_fatal "$OS_DISTRO is not a supported distribution."
   fi
   echo "Install build tools"
-  $SUDO $INSTALLER install $OPTION $PACKAGE_LIST
+  $SUDO $INSTALLER update && $SUDO $INSTALLER install $OPTION $PACKAGE_LIST
   ret=$?;[[ $ret -ne 0 ]] && return $ret
   
   check_install_vpp_upf_source_deps
@@ -92,29 +88,33 @@ check_install_vpp_upf_deps() {
 }
 #-------------------------------------------------------------------------------
 
-check_install_vpp_upf_deps() {
-  echo_info "Cloning fdio VPP $OPENAIRCN_DIR/"
+check_install_vpp_upf_source_deps() {
   if [ -d "$OPENAIRCN_DIR/vpp" ]; then
-     echo_error "clone failed : - vpp source is already present at $OPENAIRCN_DIR/... use option -w to wipe out vpp source"  
+     echo_error "Warning :- vpp source is already present at $OPENAIRCN_DIR/... use option -w to wipe out vpp source"  
   fi
   install_dep
 }
 #-------------------------------------------------------------------------------
 
 install_dep(){
+    if [ -d "$OPENAIRCN_DIR/vpp" ]; then
+      remove_vpp_source
+    fi
     GIT_URL=https://github.com/fdio/vpp.git
     GIT_BRANCH=stable/2101
     pushd $OPENAIRCN_DIR/
+    echo_info "Cloning fdio VPP $OPENAIRCN_DIR/"
     git clone -b $GIT_BRANCH $GIT_URL
-#    echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes
-#    echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes
-    cd vpp && make install-dep
+    $SUDO rm -rf  /etc/apt/apt.conf.d/90forceyes
+    $SUDO sh -c 'echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes'
+    $SUDO sh -c 'echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes'
+    make install-dep -C vpp
     return 0
 }
 
 remove_vpp_source(){
    rm -rf $OPENAIRCN_DIR/vpp/
-   echo_fatal "Removed vpp source $OPENAIRCN_DIR/vpp"
+   echo_error "Removed vpp source $OPENAIRCN_DIR/vpp"
 }
 #-------------------------------------------------------------------------------
 
@@ -146,5 +146,24 @@ vpp_upf_init(){
   cp $OPENAIRCN_DIR/scripts/upf_conf/*  $OPENAIRCN_DIR/vpp
   cp $OPENAIRCN_DIR/scripts/run.sh  $OPENAIRCN_DIR/vpp
   echo_info "Installing VPP"
-  sudo cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp_debug-native/vpp/lib/ /usr/lib/x86_64-linux-gnu/vpp_plugins/
+  # Copying binaries
+  $SUDO cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp-native/vpp/bin/vpp /bin/
+  $SUDO cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp-native/vpp/bin/vppctl /bin/
+  echo_info "Copied binaries to /bin"
+  # Copying necessary libraries
+  $SUDO cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp-native/vpp/lib/vpp_plugins /usr/lib/x86_64-linux-gnu/vpp_plugins/
+  $SUDO cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp-native/vpp/lib/libvppinfra.so.21.01.1 /usr/lib/x86_64-linux-gnu/
+  $SUDO cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp-native/vpp/lib/libvnet.so.21.01.1 /usr/lib/x86_64-linux-gnu/
+  $SUDO cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp-native/vpp/lib/libvlibmemory.so.21.01.1 /usr/lib/x86_64-linux-gnu/
+  $SUDO cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp-native/vpp/lib/libvlib.so.21.01.1 /usr/lib/x86_64-linux-gnu/
+  $SUDO cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp-native/vpp/lib/libsvm.so.21.01.1 /usr/lib/x86_64-linux-gnu/
+  $SUDO cp -rf $OPENAIRCN_DIR/vpp/build-root/install-vpp-native/vpp/lib/libnat.so.21.01.1 /usr/lib/x86_64-linux-gnu/
+  $SUDO ldconfig
+  echo_info "Copied libraries to /usr/lib/x86_64-linux-gnu/"
+  if [ $(getent group vpp) ]; then
+     echo "group vpp not added since it already exists"
+  else
+     $SUDO groupadd vpp
+     echo "group vpp added"
+  fi
 }

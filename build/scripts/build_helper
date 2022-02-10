@@ -166,7 +166,7 @@ compilations() {
   echo_info "Compilation log for $1 is here: $dlog/$2.txt"
   cd $OPENAIRCN_DIR/$1/
     {
-      make build
+      make build-release  | tee $dlog/$2.txt
       if grep -q "@@ Installing vpp @@" "$dlog/$2.txt" ; then
         echo_success "##### VPP Compiled Successfully #####"
       else
