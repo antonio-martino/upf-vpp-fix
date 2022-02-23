@@ -86,32 +86,40 @@ RUN apt-get update && \
         net-tools \
         tshark \
         tzdata\
-        openssl \
         libhyperscan-dev \
         iproute2 \
         iputils-ping \
-        vim \
-        python \
-        python-pip \
-        libcurl4-openssl-dev \
-        libssl-dev \
+        curl \
         libnuma1 \
   && rm -rf /var/lib/apt/lists/*
-RUN pip install pycurl termcolor
 
 WORKDIR /openair-upf/bin
-COPY --from=vpp-upf-builder /vpp-upf/scripts/entrypoint.sh .
-COPY --from=vpp-upf-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp .
-COPY --from=vpp-upf-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl .
-COPY --from=vpp-upf-builder /vpp-upf/src/nrf_client.py .
+COPY --from=vpp-upf-builder \
+       /vpp-upf/scripts/entrypoint.sh \
+       /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp \
+       /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl \
+       /vpp-upf/src/nrf_client.sh \
+       ./
 
-WORKDIR /openair-upf/etc
-COPY --from=vpp-upf-builder /vpp-upf/scripts/upf_conf/init.conf .
-COPY --from=vpp-upf-builder /vpp-upf/scripts/upf_conf/startup_debug.conf .
-COPY --from=vpp-upf-builder /vpp-upf/scripts/upf_conf/upf_profile.json .
+COPY --from=vpp-upf-builder \
+       /vpp-upf/scripts/upf_conf/init.conf \
+       /vpp-upf/scripts/upf_conf/startup_debug.conf \
+       /vpp-upf/scripts/upf_conf/upf_profile.json \
+       /openair-upf/etc/
 
-WORKDIR /usr/lib/x86_64-linux-gnu/
-COPY --from=vpp-upf-builder /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/ .
+COPY --from=vpp-upf-builder \
+      /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/vpp_plugins/upf_plugin.so \
+      /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/vpp_plugins/dpdk_plugin.so \
+      /usr/lib/x86_64-linux-gnu/vpp_plugins/
+
+COPY --from=vpp-upf-builder \
+     /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvppinfra.so.21.01.1 \
+     /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvnet.so.21.01.1 \
+     /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvlibmemory.so.21.01.1 \
+     /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvlib.so.21.01.1 \
+     /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libsvm.so.21.01.1 \
+     /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libnat.so.21.01.1 \
+     /usr/lib/x86_64-linux-gnu/
 
 RUN ldconfig
 

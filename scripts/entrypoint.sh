@@ -39,6 +39,10 @@
 set -euo pipefail
 
 CONFIG_DIR="/openair-upf/etc"
+BIN_DIR="/openair-upf/bin"
+
+UUID=$(cat /proc/sys/kernel/random/uuid)
+
 SGI_IPV4=$(ifconfig $INTERFACE_CORE | grep "inet " | awk '{print $2}')
 ACCESS_IPV4=$(ifconfig $INTERFACE_ACCESS | grep "inet " | awk '{print $2}')
 CORE_IPV4=$(ifconfig $INTERFACE_CP | grep "inet " | awk '{print $2}')
@@ -50,7 +54,7 @@ N6_IPV4_ADDRESS_LOCAL=$(ifconfig $INTERFACE_CORE | grep "inet " | awk '{print $2
 ###############################
 # UPF Config
 ###############################
-array=(${CONFIG_DIR}/*.conf ${CONFIG_DIR}/*.json)
+array=(${CONFIG_DIR}/*.conf ${CONFIG_DIR}/*.json ${BIN_DIR}/nrf_client.sh)
 for c in "${array[@]}"; do
     # grep variable names (format: ${VAR}) from template to be rendered
     VARS=$(grep -oP '@[a-zA-Z0-9_]+@' ${c} | sort | uniq | xargs)

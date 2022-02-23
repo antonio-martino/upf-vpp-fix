@@ -80,9 +80,7 @@ do
 done
 
 if [[ ${REGISTER_NRF} == "yes" ]];then
-    NRF_APP="$base/bin/nrf_client.py"
-    NRF_ARGS=" --nrf_ip="$NRF_IP_ADDR" --nrf_port="$NRF_PORT" --http_version="$HTTP_VERSION
-    python $NRF_APP $NRF_ARGS
+    $base/bin/nrf_client.sh
 fi
 sleep infinity
 
