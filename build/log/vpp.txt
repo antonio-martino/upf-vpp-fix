@@ -1,0 +1,479 @@
+make[1]: Entering directory '/tmp/oai-cn5g-upf-vpp/vpp/build-root'
+@@@@ Arch for platform 'vpp' is native @@@@
+@@@@ Finding source for external @@@@
+@@@@ Makefile fragment found in /tmp/oai-cn5g-upf-vpp/vpp/build-data/packages/external.mk @@@@
+@@@@ Source found in /tmp/oai-cn5g-upf-vpp/vpp/build @@@@
+@@@@ Arch for platform 'vpp' is native @@@@
+@@@@ Finding source for vpp @@@@
+@@@@ Makefile fragment found in /tmp/oai-cn5g-upf-vpp/vpp/build-data/packages/vpp.mk @@@@
+@@@@ Source found in /tmp/oai-cn5g-upf-vpp/vpp/src @@@@
+@@@@ Configuring external in /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/external @@@@
+
+@@@@ Building external in /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/external @@@@
+
+@@@@ Installing external @@@@
+make[2]: Entering directory '/tmp/oai-cn5g-upf-vpp/vpp/build/external'
+make check-deb
+make[3]: Entering directory '/tmp/oai-cn5g-upf-vpp/vpp/build/external'
+make[3]: Nothing to be done for 'check-deb'.
+make[3]: Leaving directory '/tmp/oai-cn5g-upf-vpp/vpp/build/external'
+make[2]: Nothing to be done for 'ebuild-install'.
+make[2]: Leaving directory '/tmp/oai-cn5g-upf-vpp/vpp/build/external'
+@@@@ Configuring vpp in /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp @@@@
+-- The C compiler identification is GNU 9.3.0
+-- Check for working C compiler: /usr/lib/ccache/gcc-9
+-- Check for working C compiler: /usr/lib/ccache/gcc-9 -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test compiler_flag_march_haswell
+-- Performing Test compiler_flag_march_haswell - Success
+-- Performing Test compiler_flag_mprefer_vector_width
+-- Performing Test compiler_flag_mprefer_vector_width - Success
+-- Performing Test compiler_flag_march_skylake_avx512
+-- Performing Test compiler_flag_march_skylake_avx512 - Success
+-- Performing Test compiler_flag_march_icelake_client
+-- Performing Test compiler_flag_march_icelake_client - Success
+-- Looking for ccache
+-- Looking for ccache - found
+-- Performing Test compiler_flag_no_address_of_packed_member
+-- Performing Test compiler_flag_no_address_of_packed_member - Success
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Check if compiler accepts -pthread
+-- Check if compiler accepts -pthread - yes
+-- Found Threads: TRUE  
+-- Performing Test HAVE_MEMFD_CREATE
+-- Performing Test HAVE_MEMFD_CREATE - Success
+-- Performing Test HAVE_GETCPU
+-- Performing Test HAVE_GETCPU - Success
+-- Performing Test HAVE_FCNTL64
+-- Performing Test HAVE_FCNTL64 - Success
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "1.1.1f")  
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/lib/ccache/gcc-9
+-- Looking for libuuid
+-- Found uuid in /usr/include
+-- af_xdp plugin needs libbpf.a library - found at /opt/vpp/external/x86_64/lib64/libbpf.a
+-- af_xdp plugin needs elf library - found at /usr/lib/x86_64-linux-gnu/libelf.so
+-- af_xdp plugin needs z library - found at /usr/lib/x86_64-linux-gnu/libz.so
+-- Performing Test BPF_COMPILES_CHECK
+-- Performing Test BPF_COMPILES_CHECK - Success
+-- Intel IPSecMB found: /opt/vpp/external/x86_64/include
+-- dpdk plugin needs libdpdk.a library - found at /opt/vpp/external/x86_64/lib/libdpdk.a
+-- Found DPDK 20.11.0 in /opt/vpp/external/x86_64/include
+-- dpdk plugin needs numa library - found at /usr/lib/x86_64-linux-gnu/libnuma.so
+-- Found quicly 0.1.0-vpp in /opt/vpp/external/x86_64/include
+-- rdma plugin needs libibverbs.a library - found at /opt/vpp/external/x86_64/lib/libibverbs.a
+-- rdma plugin needs librdma_util.a library - found at /opt/vpp/external/x86_64/lib/librdma_util.a
+-- rdma plugin needs libmlx5.a library - found at /opt/vpp/external/x86_64/lib/libmlx5.a
+-- Performing Test IBVERBS_COMPILES_CHECK
+-- Performing Test IBVERBS_COMPILES_CHECK - Success
+-- tlsmbedtls plugin needs mbedtls library - found at /usr/lib/x86_64-linux-gnu/libmbedtls.so
+-- tlsmbedtls plugin needs mbedx509 library - found at /usr/lib/x86_64-linux-gnu/libmbedx509.so
+-- tlsmbedtls plugin needs mbedcrypto library - found at /usr/lib/x86_64-linux-gnu/libmbedcrypto.so
+-- Looking for SSL_set_async_callback
+-- Looking for SSL_set_async_callback - not found
+-- Looking for picotls
+-- Found picotls in /opt/vpp/external/x86_64/include and /opt/vpp/external/x86_64/lib/libpicotls-core.a
+-- Looking for hyperscan
+-- Checking for module 'libhs'
+--   Found libhs, version 5.2.1
+-- Found Python3: /usr/bin/python3.8 (found version "3.8.10") found components: Interpreter 
+-- Configuration:
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp
+@@@@ Building vpp in /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp @@@@
+[1/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/bihash_all_vector.c.o
+[2/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/backtrace.c.o
+[3/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/error.c.o
+[4/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/cpu.c.o
+[5/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/fifo.c.o
+[6/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/dlmalloc.c.o
+[7/2497] Building ASM object vppinfra/CMakeFiles/vppinfra.dir/longjmp.S.o
+[8/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/elog.c.o
+[9/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/elf.c.o
+[10/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/format.c.o
+[11/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/graph.c.o
+[12/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/hash.c.o
+[13/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/heap.c.o
+[14/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/maplog.c.o
+[15/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/mem.c.o
+[16/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/macros.c.o
+[17/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/mem_dlmalloc.c.o
+[18/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/pcap.c.o
+[19/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/mpcap.c.o
+[20/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/pool.c.o
+[21/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/random_buffer.c.o
+[22/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/ptclosure.c.o
+[23/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/random.c.o
+[24/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/mhash.c.o
+[25/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/pmalloc.c.o
+[26/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/random_isaac.c.o
+[27/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/rbtree.c.o
+[28/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/time.c.o
+[29/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/socket.c.o
+[30/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/string.c.o
+[31/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/time_range.c.o
+[32/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/std-formats.c.o
+[33/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/serialize.c.o
+[34/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/tw_timer_2t_2w_512sl.c.o
+[35/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/timing_wheel.c.o
+[36/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/tw_timer_16t_2w_512sl.c.o
+[37/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/tw_timer_16t_1w_2048sl.c.o
+[38/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/tw_timer_4t_3w_256sl.c.o
+[39/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/vector.c.o
+[40/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/tw_timer_1t_3w_1024sl_ov.c.o
+[41/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/unformat.c.o
+[42/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/tw_timer_2t_1w_2048sl.c.o
+[43/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/cJSON.c.o
+[44/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/unix-misc.c.o
+[45/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/vec.c.o
+[46/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/valloc.c.o
+[47/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/unix-formats.c.o
+[48/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/linux/mem.c.o
+[49/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/elf_clib.c.o
+[50/2497] Building C object vppinfra/CMakeFiles/vppinfra.dir/linux/sysfs.c.o
+[51/2497] Building C object svm/CMakeFiles/svmdbtool.dir/svmdbtool.c.o
+[52/2497] Building C object svm/CMakeFiles/svm_icl.dir/svm_fifo.c.o
+[53/2497] Building C object svm/CMakeFiles/svm_hsw.dir/svm_fifo.c.o
+[54/2497] Building C object svm/CMakeFiles/svmtool.dir/svmtool.c.o
+[55/2497] Building C object svm/CMakeFiles/svm_skx.dir/svm_fifo.c.o
+[56/2497] Building C object svm/CMakeFiles/svmdb.dir/svmdb.c.o
+[57/2497] Building C object svm/CMakeFiles/svm.dir/message_queue.c.o
+[58/2497] Building C object svm/CMakeFiles/svm.dir/fifo_segment.c.o
+[59/2497] Building C object svm/CMakeFiles/svm.dir/ssvm.c.o
+[60/2497] Building C object vlib/CMakeFiles/vlib_skx.dir/node_init.c.o
+[61/2497] Building C object svm/CMakeFiles/svm.dir/svm.c.o
+[62/2497] Building C object svm/CMakeFiles/svm.dir/queue.c.o
+[63/2497] Building C object vlib/CMakeFiles/vlib_skx.dir/drop.c.o
+[64/2497] Building C object vlib/CMakeFiles/vlib_hsw.dir/node_init.c.o
+[65/2497] Building C object svm/CMakeFiles/svm.dir/svm_fifo.c.o
+[66/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vlib/pci/pci_types.api.h
+[67/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vlib/pci/pci_types.api.json
+[68/2497] Generating VAPI C header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vpp-api/vapi/pci_types.api.vapi.h
+[69/2497] Building C object vlib/CMakeFiles/vlib_hsw.dir/drop.c.o
+[70/2497] Generating VAPI C++ header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vpp-api/vapi/pci_types.api.vapi.hpp
+[71/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vlibmemory/memclnt.api.h
+[72/2497] Building C object vlib/CMakeFiles/vlib_icl.dir/node_init.c.o
+[73/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vlibmemory/memclnt.api.json
+[74/2497] Generating VAPI C header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vpp-api/vapi/memclnt.api.vapi.h
+[75/2497] Generating VAPI C++ header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vpp-api/vapi/memclnt.api.vapi.hpp
+[76/2497] Building C object vlib/CMakeFiles/vlib_icl.dir/drop.c.o
+[77/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/bier/bier_imp_node.c.o
+[78/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/bier/bier_disp_lookup_node.c.o
+[79/2497] Building C object vlibmemory/CMakeFiles/vlibmemoryclient.dir/memory_shared.c.o
+[80/2497] Building C object vlibmemory/CMakeFiles/vlibmemoryclient.dir/memory_client.c.o
+[81/2497] Building C object vlibmemory/CMakeFiles/vlibmemoryclient.dir/__/vlibapi/node_serialize.c.o
+[82/2497] Building C object vlibmemory/CMakeFiles/vlibmemoryclient.dir/socket_client.c.o
+[83/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/vxlan-gbp/decap.c.o
+[84/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/interface_stats.c.o
+[85/2497] Building C object vlibmemory/CMakeFiles/vlibmemoryclient.dir/__/vlibapi/api_shared.c.o
+[86/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/interface_output.c.o
+[87/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/handoff.c.o
+[88/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/policer/node_funcs.c.o
+[89/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ethernet/p2p_ethernet_input.c.o
+[90/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_bvi_node.c.o
+[91/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_fwd.c.o
+[92/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_learn.c.o
+[93/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_patch.c.o
+[94/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_in_out_feat_arc.c.o
+[95/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_input_classify.c.o
+[96/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_output.c.o
+[97/2497] Linking C shared library lib/libvppinfra.so.21.01.1
+[98/2497] Creating library symlink lib/libvppinfra.so
+[99/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_output_classify.c.o
+[100/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ethernet/node.c.o
+[101/2497] Linking C shared library lib/libsvm.so.21.01.1
+[102/2497] Creating library symlink lib/libsvm.so
+[103/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_input_node.c.o
+[104/2497] Linking C shared library lib/libsvmdb.so.21.01.1
+[105/2497] Creating library symlink lib/libsvmdb.so
+[106/2497] Linking C executable bin/svmtool
+[107/2497] Linking C executable bin/svmdbtool
+[108/2497] Linking C shared library lib/libvlibmemoryclient.so.21.01.1
+[109/2497] Creating library symlink lib/libvlibmemoryclient.so
+[110/2497] Building C object vlib/CMakeFiles/vlib_hsw.dir/punt_node.c.o
+[111/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_rw.c.o
+[112/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_efp_filter.c.o
+[113/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_uu_fwd.c.o
+[114/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_xcrw.c.o
+[115/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_in_out_acl.c.o
+[116/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_input_vtr.c.o
+[117/2497] Building C object vlib/CMakeFiles/vlib_skx.dir/punt_node.c.o
+[118/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/bonding/node.c.o
+[119/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/classify/ip_classify.c.o
+[120/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/classify/flow_classify_node.c.o
+[121/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/vxlan/encap.c.o
+[122/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/ip4_punt_drop.c.o
+[123/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/vxlan/decap.c.o
+[124/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/ip6_hop_by_hop.c.o
+[125/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/ip6_input.c.o
+[126/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/l2/l2_flood.c.o
+[127/2497] Building C object vlib/CMakeFiles/vlib_icl.dir/punt_node.c.o
+[128/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/ip6_punt_drop.c.o
+[129/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/punt_node.c.o
+[130/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/ip_in_out_acl.c.o
+[131/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/ip6_forward.c.o
+[132/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/ip4_input.c.o
+[133/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/crypto/node.c.o
+[134/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/ip4_forward.c.o
+[135/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/reass/ip6_sv_reass.c.o
+[136/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ipsec/ah_encrypt.c.o
+[137/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ipsec/ah_decrypt.c.o
+[138/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/bonding/device.c.o
+[139/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ipsec/ipsec_output.c.o
+[140/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/reass/ip6_full_reass.c.o
+[141/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ipsec/ipsec_input.c.o
+[142/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ipsec/ipsec_tun_in.c.o
+[143/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/tcp/tcp_syn_filter4.c.o
+[144/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/udp/udp_local.c.o
+[145/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/reass/ip4_sv_reass.c.o
+[146/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/tcp/tcp_output.c.o
+[147/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/udp/udp_encap_node.c.o
+[148/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/gre/gre.c.o
+[149/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/gre/node.c.o
+[150/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ipsec/ipsec_handoff.c.o
+[151/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ipip/node.c.o
+[152/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/mpls/mpls_input.c.o
+[153/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/mpls/mpls_output.c.o
+[154/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/tcp/tcp_input.c.o
+[155/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/mpls/mpls_features.c.o
+[156/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/mpls/mpls_lookup.c.o
+[157/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/lawful-intercept/node.c.o
+[158/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/vxlan-gbp/decap.c.o
+[159/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/vxlan-gpe/decap.c.o
+[160/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/vxlan-gbp/encap.c.o
+[161/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ipsec/esp_encrypt.c.o
+[162/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/devices/af_packet/node.c.o
+[163/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/devices/af_packet/device.c.o
+[164/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ip/reass/ip4_full_reass.c.o
+[165/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/adj/adj_nsh.c.o
+[166/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/adj/adj_l2.c.o
+[167/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/adj/adj_midchain.c.o
+[168/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/dpo/mpls_disposition.c.o
+[169/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/dpo/dvr_dpo.c.o
+[170/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/devices/virtio/vhost_user_output.c.o
+[171/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/dpo/interface_rx_dpo.c.o
+[172/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/mfib/mfib_forward.c.o
+[173/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/qos/qos_record_node.c.o
+[174/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/qos/qos_mark_node.c.o
+[175/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/bier/bier_disp_dispatch_node.c.o
+[176/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/interface_stats.c.o
+[177/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/interface_output.c.o
+[178/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/handoff.c.o
+[179/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/dpo/mpls_label_dpo.c.o
+[180/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/policer/node_funcs.c.o
+[181/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/span/node.c.o
+[182/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ethernet/p2p_ethernet_input.c.o
+[183/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_bvi_node.c.o
+[184/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_learn.c.o
+[185/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_fwd.c.o
+[186/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_patch.c.o
+[187/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_output.c.o
+[188/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/devices/virtio/node.c.o
+[189/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_input_classify.c.o
+[190/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_in_out_feat_arc.c.o
+[191/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/devices/virtio/vhost_user_input.c.o
+[192/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_output_classify.c.o
+[193/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ethernet/node.c.o
+[194/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_input_node.c.o
+[195/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_uu_fwd.c.o
+[196/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_efp_filter.c.o
+[197/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_rw.c.o
+[198/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_in_out_acl.c.o
+[199/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_xcrw.c.o
+[200/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_input_vtr.c.o
+[201/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/bonding/node.c.o
+[202/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/vxlan/encap.c.o
+[203/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/classify/ip_classify.c.o
+[204/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/ipsec/esp_decrypt.c.o
+[205/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/vxlan/decap.c.o
+[206/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/classify/flow_classify_node.c.o
+[207/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/ip4_punt_drop.c.o
+[208/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/l2/l2_flood.c.o
+[209/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/ip6_hop_by_hop.c.o
+[210/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/ip6_input.c.o
+[211/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/punt_node.c.o
+[212/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/ip6_punt_drop.c.o
+[213/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/ip_in_out_acl.c.o
+[214/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/ip4_forward.c.o
+[215/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/reass/ip6_sv_reass.c.o
+[216/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/crypto/node.c.o
+[217/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/ip6_forward.c.o
+[218/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/ip4_input.c.o
+[219/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/bonding/device.c.o
+[220/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ipsec/ah_decrypt.c.o
+[221/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/reass/ip6_full_reass.c.o
+[222/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ipsec/ah_encrypt.c.o
+[223/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/reass/ip4_sv_reass.c.o
+[224/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ipsec/ipsec_output.c.o
+[225/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ipsec/ipsec_input.c.o
+[226/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ipsec/ipsec_tun_in.c.o
+[227/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/tcp/tcp_output.c.o
+[228/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/tcp/tcp_syn_filter4.c.o
+[229/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/udp/udp_local.c.o
+[230/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/udp/udp_encap_node.c.o
+[231/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/gre/gre.c.o
+[232/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/gre/node.c.o
+[233/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ipsec/ipsec_handoff.c.o
+[234/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ipip/node.c.o
+[235/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/mpls/mpls_output.c.o
+[236/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/mpls/mpls_input.c.o
+[237/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/mpls/mpls_features.c.o
+[238/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ipsec/esp_encrypt.c.o
+[239/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/mpls/mpls_lookup.c.o
+[240/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/tcp/tcp_input.c.o
+[241/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/vxlan-gbp/encap.c.o
+[242/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/vxlan-gpe/decap.c.o
+[243/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ip/reass/ip4_full_reass.c.o
+[244/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/lawful-intercept/node.c.o
+[245/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/devices/af_packet/node.c.o
+[246/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/devices/af_packet/device.c.o
+[247/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/adj/adj_nsh.c.o
+[248/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/adj/adj_l2.c.o
+[249/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/devices/virtio/vhost_user_output.c.o
+[250/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/adj/adj_midchain.c.o
+[251/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/dpo/mpls_disposition.c.o
+[252/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/dpo/dvr_dpo.c.o
+[253/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/dpo/interface_rx_dpo.c.o
+[254/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/mfib/mfib_forward.c.o
+[255/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/qos/qos_record_node.c.o
+[256/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/qos/qos_mark_node.c.o
+[257/2497] Building C object vnet/CMakeFiles/vnet_icl.dir/devices/virtio/device.c.o
+[258/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/bier/bier_disp_dispatch_node.c.o
+[259/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/bier/bier_disp_lookup_node.c.o
+[260/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/dpo/mpls_label_dpo.c.o
+[261/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/bier/bier_imp_node.c.o
+[262/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/devices/virtio/vhost_user_input.c.o
+[263/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/span/node.c.o
+[264/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/interface_stats.c.o
+[265/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/interface_output.c.o
+[266/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/policer/node_funcs.c.o
+[267/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/handoff.c.o
+[268/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ethernet/p2p_ethernet_input.c.o
+[269/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_bvi_node.c.o
+[270/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_patch.c.o
+[271/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/devices/virtio/node.c.o
+[272/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_learn.c.o
+[273/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_in_out_feat_arc.c.o
+[274/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_input_classify.c.o
+[275/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_fwd.c.o
+[276/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_input_node.c.o
+[277/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_output.c.o
+[278/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_output_classify.c.o
+[279/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_uu_fwd.c.o
+[280/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_rw.c.o
+[281/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_efp_filter.c.o
+[282/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_xcrw.c.o
+[283/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ethernet/node.c.o
+[284/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_in_out_acl.c.o
+[285/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_input_vtr.c.o
+[286/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/bonding/node.c.o
+[287/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/classify/ip_classify.c.o
+[288/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/vxlan/encap.c.o
+[289/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/ipsec/esp_decrypt.c.o
+[290/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/classify/flow_classify_node.c.o
+[291/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/vxlan/decap.c.o
+[292/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/l2/l2_flood.c.o
+[293/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/ip4_punt_drop.c.o
+[294/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/ip6_hop_by_hop.c.o
+[295/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/ip6_input.c.o
+[296/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/ip6_punt_drop.c.o
+[297/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/punt_node.c.o
+[298/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/ip_in_out_acl.c.o
+[299/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/reass/ip6_sv_reass.c.o
+[300/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/ip4_forward.c.o
+[301/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/crypto/node.c.o
+[302/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/ip4_input.c.o
+[303/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/bonding/device.c.o
+[304/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/ip6_forward.c.o
+[305/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ipsec/ah_encrypt.c.o
+[306/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ipsec/ah_decrypt.c.o
+[307/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/reass/ip6_full_reass.c.o
+[308/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ipsec/ipsec_output.c.o
+[309/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/reass/ip4_sv_reass.c.o
+[310/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ipsec/ipsec_input.c.o
+[311/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ipsec/ipsec_tun_in.c.o
+[312/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/tcp/tcp_output.c.o
+[313/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/tcp/tcp_syn_filter4.c.o
+[314/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/udp/udp_local.c.o
+[315/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/udp/udp_encap_node.c.o
+[316/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ipsec/ipsec_handoff.c.o
+[317/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/gre/gre.c.o
+[318/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/gre/node.c.o
+[319/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ipip/node.c.o
+[320/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/mpls/mpls_input.c.o
+[321/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/mpls/mpls_output.c.o
+[322/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/mpls/mpls_features.c.o
+[323/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/tcp/tcp_input.c.o
+[324/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/mpls/mpls_lookup.c.o
+[325/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ip/reass/ip4_full_reass.c.o
+[326/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/vxlan-gbp/encap.c.o
+[327/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/vxlan-gpe/decap.c.o
+[328/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/lawful-intercept/node.c.o
+[329/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/vxlan-gbp/decap.c.o
+[330/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/devices/af_packet/node.c.o
+[331/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/ipsec/esp_encrypt.c.o
+[332/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/devices/af_packet/device.c.o
+[333/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/adj/adj_nsh.c.o
+[334/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/devices/virtio/vhost_user_output.c.o
+[335/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/adj/adj_midchain.c.o
+[336/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/adj/adj_l2.c.o
+[337/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/dpo/mpls_disposition.c.o
+[338/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/dpo/dvr_dpo.c.o
+[339/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/dpo/interface_rx_dpo.c.o
+[340/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/mfib/mfib_forward.c.o
+[341/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/qos/qos_record_node.c.o
+[342/2497] Building C object vnet/CMakeFiles/vnet_skx.dir/devices/virtio/device.c.o
+[343/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/qos/qos_mark_node.c.o
+[344/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/span/node.c.o
+[345/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/bier/bier_disp_dispatch_node.c.o
+[346/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/bier/bier_disp_lookup_node.c.o
+[347/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/bier/bier_imp_node.c.o
+[348/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/dpo/mpls_label_dpo.c.o
+[349/2497] Building C object plugins/dhcp/CMakeFiles/dhcp_plugin_icl.dir/dhcp_client_detect.c.o
+[350/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/devices/virtio/vhost_user_input.c.o
+[351/2497] Building C object plugins/nat/CMakeFiles/nat_plugin_skx.dir/nat44_classify.c.o
+[352/2497] Building C object plugins/nat/CMakeFiles/nat_plugin_skx.dir/nat44_hairpinning.c.o
+[353/2497] Building C object plugins/nat/CMakeFiles/nat_plugin_skx.dir/in2out.c.o
+[354/2497] Building C object plugins/nat/CMakeFiles/nat_plugin_skx.dir/nat44_handoff.c.o
+[355/2497] Building C object vnet/CMakeFiles/vnet_hsw.dir/devices/virtio/node.c.o
+[356/2497] Building C object plugins/nat/CMakeFiles/dslite_plugin_hsw.dir/dslite/dslite_ce_encap.c.o
+[357/2497] Building C object plugins/nat/CMakeFiles/dslite_plugin_hsw.dir/dslite/dslite_ce_decap.c.o
+[358/2497] Building C object plugins/nat/CMakeFiles/nat_plugin_skx.dir/out2in.c.o
+[359/2497] Building C object plugins/nat/CMakeFiles/dslite_plugin_hsw.dir/dslite/dslite_out2in.c.o
+[360/2497] Building C object plugins/nat/CMakeFiles/dslite_plugin_hsw.dir/dslite/dslite_in2out.c.o
+[361/2497] Building C object plugins/nat/CMakeFiles/nat_plugin_icl.dir/nat44_classify.c.o
+[362/2497] Building C object plugins/nat/CMakeFiles/nat_plugin_icl.dir/nat44_hairpinning.c.o
+[363/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/ipfix-export/ipfix_export.api.h
+[364/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/srv6/sr_types.api.h
+[365/2497] Building C object plugins/nat/CMakeFiles/nat_plugin_icl.dir/in2out.c.o
+[366/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/tcp/tcp.api.h
+[367/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/tunnel/tunnel_types.api.h
+[368/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/mpls/mpls.api.h
+[369/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/gre/gre.api.h
+[370/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/bfd/bfd.api.h
+[371/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/policer/policer_types.api.h
+[372/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/ip/ip_types.api.h
+[373/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/srmpls/sr_mpls.api.h
+[374/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/ip6-nd/ip6_nd.api.h
+[375/2497] Building C object plugins/nat/CMakeFiles/nat_plugin_skx.dir/in2out_ed.c.o
+[376/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/qos/qos.api.h
+[377/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/flow/flow_types.api.h
+[378/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/gso/gso.api.json
+[379/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/srv6/sr.api.h
+[380/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/flow/flow.api.h
+[381/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/interface.api.h
+[382/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/devices/virtio/virtio_types.api.h
+[383/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/devices/virtio/virtio.api.h
+[384/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/srmpls/sr_mpls.api.json
+[385/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/gso/gso.api.h
+[386/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/devices/tap/tapv2.api.h
+[387/2497] Generating VAPI C header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vpp-api/vapi/sr_mpls.api.vapi.h
+[388/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/devices/virtio/vhost_user.api.h
+[389/2497] Generating API header /tmp/oai-cn5g-upf-vpp/vpp/build-root/build-vpp-native/vpp/vnet/ip6-nd/rd_cp.api.h
