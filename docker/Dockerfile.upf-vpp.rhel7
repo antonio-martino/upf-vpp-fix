@@ -76,8 +76,8 @@ RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
     mv upg-vpp/vpp.spec / && \
     ./scripts/apply_vpp_patches.sh
 
-RUN make install-dep build-release -C vpp/
-
+RUN make install-dep -C vpp/
+RUN make build-release -C vpp/
 #---------------------------------------------------------------------
 # TARGET IMAGE
 #---------------------------------------------------------------------
@@ -127,7 +127,7 @@ COPY --from=vpp-upf-builder \
        /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvlibmemory.so.21.01.1 \
        /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvlib.so.21.01.1 \
        /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libsvm.so.21.01.1 \
-       /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libnat.so.21.01.1 \
+#       /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libnat.so.21.01.1 \
        /usr/lib64/
 
 RUN ldconfig
