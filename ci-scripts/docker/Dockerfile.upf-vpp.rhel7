@@ -43,7 +43,9 @@ RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
     mv upg-vpp/vpp.spec / && \
     ./scripts/apply_vpp_patches.sh
 
-RUN make build-release -C vpp/
+RUN make build-release -C vpp/ && \
+    ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp && \
+    ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl
 
 #---------------------------------------------------------------------
 # TARGET IMAGE
@@ -68,7 +70,8 @@ RUN yum repolist --disablerepo=* && \
     rpm -i *.rpm && \
     rm *.rpm && \
     yum remove -y wget && \
-    rm -rf /var/lib/apt/lists/*
+    yum clean all -y && \
+    rm -rf /var/cache/yum /var/cache/dnf
 
 WORKDIR /openair-upf/bin
 COPY --from=vpp-upf-builder \
@@ -97,7 +100,9 @@ COPY --from=vpp-upf-builder \
 #       /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libnat.so.21.01.1 \
        /usr/lib64/
 
-RUN ldconfig
+RUN ldconfig && \
+    ldd /openair-upf/bin/vpp && \
+    ldd /openair-upf/bin/vppctl
 
 RUN groupadd vpp
 
