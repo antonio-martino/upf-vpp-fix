@@ -27,12 +27,12 @@
 		"interfaceUpfInfoList": [{
 			"endpointFqdn": "@NWI_N3@",
 			"interfaceType": "N3",
-			"ipv4EndpointAddresses": ["@ACCESS_IPV4@"],
+			"ipv4EndpointAddresses": ["@N3_IPV4_ADDRESS_LOCAL@"],
 			"networkInstance": "@NWI_N3@"
 		}, {
 			"endpointFqdn": "@NWI_N6@",
 			"interfaceType": "N6",
-			"ipv4EndpointAddresses": ["@SGI_IPV4@"],
+			"ipv4EndpointAddresses": ["@N6_IPV4_ADDRESS_LOCAL@"],
 			"networkInstance": "@NWI_N6@"
 		}]
 
