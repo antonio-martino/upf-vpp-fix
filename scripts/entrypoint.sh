@@ -100,6 +100,13 @@ ip link set n6 up
 
 ip route add $NETWORK_UE_IP via $SGI_IPV4 dev n6
 
+# If standard SST is provided then ignore SD values
+if [[ "$SST" -lt 128 ]]; then
+        sed '/sd/d' ${CONFIG_DIR}/upf_profile.json > ${CONFIG_DIR}/tmp_profile.json
+        mv ${CONFIG_DIR}/tmp_profile.json ${CONFIG_DIR}/upf_profile.json
+fi
+
 echo "Done setting the configuration"
+
 
 exec "$@"
