@@ -49,7 +49,7 @@ class HtmlReport():
 
 		self.buildSummaryHeader()
 		self.initialGitSetup()
-		self.cloningAnPatching()
+		self.cloningAndPatching()
 		self.installLibsPackagesRow()
 		self.buildCompileRows()
 		self.copyToTargetImage()
@@ -253,7 +253,7 @@ class HtmlReport():
 
 			self.file.write(cell_msg)
 
-	def cloningAnPatching(self):
+	def cloningAndPatching(self):
 		self.file.write('	 <tr>\n')
 		self.file.write('	   <td bgcolor="lightcyan" >Cloning and Patching VPP</td>\n')
 		self.analyze_docker_clone_patch('UPF-VPP')
@@ -273,8 +273,11 @@ class HtmlReport():
 			logFileName = 'upf_' + variant + '_image_build.log'
 			if os.path.isfile(cwd + '/archives/' + logFileName):
 				status = False
-				section_start_pattern = 'git clone -b stable/2101 https://github.com/fdio/vpp.git'
-				section_end_pattern = 'RUN make install-dep build-release -C vpp'
+				section_start_pattern = 'RUN git clone -b stable/2101 https://github.com/fdio/vpp.git'
+				if self.git_pull_request:
+					section_end_pattern = 'RUN make build-release -C vpp'
+				else:
+					section_end_pattern = 'RUN make install-dep -C vpp'
 				section_status = False
 				with open(cwd + '/archives/' + logFileName, 'r') as logfile:
 					for line in logfile:
@@ -322,7 +325,10 @@ class HtmlReport():
 			logFileName = 'upf_' + variant + '_image_build.log'
 			if os.path.isfile(cwd + '/archives/' + logFileName):
 				status = False
-				section_start_pattern = 'RUN make install-dep build-release -C vpp'
+				if self.git_pull_request:
+					section_start_pattern = 'RUN make build-release -C vpp'
+				else:
+					section_start_pattern = 'RUN make install-dep -C vpp'
 				if variant == 'docker':
 					section_end_pattern = 'FROM ubuntu:bionic as oai-upf-vpp'
 				else:
@@ -355,11 +361,13 @@ class HtmlReport():
 				else:
 					cell_msg = '	  <td bgcolor="Tomato"><pre style="border:none; background-color:Tomato"><b>'
 					cell_msg += 'KO:\n'
+				if not self.git_pull_request:
+					cell_msg += ' -- make install-dep -C vpp\n'
+					if package_install:
+						cell_msg += '   ** Packages Installation: OK\n'
+					else:
+						cell_msg += '   ** Packages Installation: KO\n'
 				cell_msg += ' -- make install-dep build-release -C vpp\n'
-				if package_install:
-					cell_msg += '   ** Packages Installation: OK\n'
-				else:
-					cell_msg += '   ** Packages Installation: KO\n'
 				if dpdk_build_status:
 					cell_msg += '   ** dpdk Installation: OK\n'
 				else:
@@ -513,7 +521,7 @@ class HtmlReport():
 			logFileName = 'upf_' + variant + '_image_build.log'
 			if os.path.isfile(cwd + '/archives/' + logFileName):
 				section_start_pattern = '[aA][sS] oai-upf-vpp$'
-				section_end_pattern = 'WORKDIR /openair-upf/etc'
+				section_end_pattern = 'RUN ldconfig'
 				section_status = False
 				status = False
 				with open(cwd + '/archives/' + logFileName, 'r') as logfile:
@@ -558,7 +566,7 @@ class HtmlReport():
 		for variant in variants:
 			logFileName = 'upf_' + variant + '_image_build.log'
 			if os.path.isfile(cwd + '/archives/' + logFileName):
-				section_start_pattern = 'WORKDIR /openair-upf/etc'
+				section_start_pattern = 'RUN groupadd vpp'
 				if variant == 'docker':
 					section_end_pattern = 'Successfully tagged oai-upf-vpp:'
 				else:
@@ -629,10 +637,10 @@ class HtmlReport():
 						if section_status:
 							if nfType == 'UPF-VPP':
 								if self.git_pull_request:
-									result = re.search('oai-upf-vpp *ci-tmp', line)
+									result = re.search('oai-upf-vpp *ci-tmp ', line)
 								else:
-									result = re.search('oai-upf-vpp *develop', line)
-							if result is not None:
+									result = re.search('oai-upf-vpp *develop ', line)
+							if result is not None and not status:
 								if variant == 'docker':
 									result = re.search('ago *([0-9A-Z\.]+)', line)
 								else:

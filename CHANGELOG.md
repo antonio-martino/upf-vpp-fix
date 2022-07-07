@@ -1,5 +1,12 @@
 # RELEASE NOTES: #
 
+## v1.4.0 -- July 2022 ##
+
+* Standalone support validated for traffic steering and redirection
+* Added instructions for bare-metal installation
+* Support for Ubuntu 20.04 bare-metal/docker installation
+* Official images produced by CI are pushed to `oaisoftwarealliance` Docker-Hub Team account
+
 ## v1.3.0 -- January 2022 ##
 
 * Upgrade to UPG plugin stable/1.2
