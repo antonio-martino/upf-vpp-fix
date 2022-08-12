@@ -33,7 +33,16 @@ $ docker build --target oai-upf-vpp --tag oai-upf-vpp:latest \
                --build-arg BASE_IMAGE=ubuntu:20.04 .
 ```
 
-##  3.3 On a RHEL 7 Host ##
+## 3.3 On a Ubuntu 22.04 Host ##
+
+```bash
+$ docker build --target oai-upf-vpp --tag oai-upf-vpp:latest \
+               --file docker/Dockerfile.upf-vpp.ubuntu \
+               --build-arg NEEDED_GIT_PROXY="http://proxy.eurecom.fr:8080" \
+               --build-arg BASE_IMAGE=ubuntu:22.04 .
+```
+
+##  3.4 On a RHEL 7 Host ##
 
 ```bash
 $ docker build --target oai-upf-vpp --tag oai-upf-vpp:latest \
