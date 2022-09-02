@@ -19,3 +19,5 @@
 3.  [Building the Docker Image](./BUILD_IMAGE.md)
 4.  [About network configuration](./VPP_NETWORKING.md)
 5.  [About VPP-UPF configuration](./VPP_UPF_CONFIG.md)
+6.  [About VPP-UPF configuration with DPDK](./VPP_UPG_WITH_DPDK.md)
+7.  [About VPP-UPF command line interface (CLI)](./VPP_UPG_CLI.md)
