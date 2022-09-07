@@ -23,8 +23,8 @@
  		clib_host_to_net_u16 (vlib_buffer_length_in_chain (vm, b0) -
  				      sizeof (*ip4_0) - sizeof (*udp0) -
 -				      GTPU_V1_HDR_LEN);
-+//				      GTPU_V1_HDR_LEN);
-+				      GTPU_V1_HDR_LEN + GTPU_V1_EXT_HDR_LEN);
++				      GTPU_V1_HDR_LEN);
++//				      GTPU_V1_HDR_LEN + GTPU_V1_EXT_HDR_LEN);
  	      gtpu0->length = new_l0;
 -	      gtpu0->ver_flags |= (upf_buffer_opaque (b0)->gtpu.hdr_flags & GTPU_E_S_PN_BIT);
 +//	      gtpu0->ver_flags |= (upf_buffer_opaque (b0)->gtpu.hdr_flags & GTPU_E_S_PN_BIT);
