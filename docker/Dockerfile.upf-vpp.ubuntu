@@ -31,7 +31,6 @@
 ARG BASE_IMAGE=ubuntu:bionic
 FROM $BASE_IMAGE AS vpp-upf-builder
 
-ARG NEEDED_GIT_PROXY
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Installing hyperscan library for upf plugin

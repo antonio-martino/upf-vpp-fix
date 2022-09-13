@@ -30,8 +30,6 @@
 #---------------------------------------------------------------------
 FROM registry.access.redhat.com/ubi7/ubi:latest AS vpp-upf-builder
 
-ARG NEEDED_GIT_PROXY
-
 # Copy the entitlements
 COPY ./etc-pki-entitlement /etc/pki/entitlement
 
