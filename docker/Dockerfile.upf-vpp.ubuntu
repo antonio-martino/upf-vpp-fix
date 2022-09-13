@@ -28,7 +28,7 @@
 # BUILDER IMAGE
 #---------------------------------------------------------------------
 
-ARG BASE_IMAGE=ubuntu:18.04
+ARG BASE_IMAGE=ubuntu:bionic
 FROM $BASE_IMAGE AS vpp-upf-builder
 
 ARG NEEDED_GIT_PROXY
@@ -49,7 +49,6 @@ RUN apt update && \
 
 
 # Some GIT configuration commands quite useful
-RUN /bin/bash -c "if [[ -v NEEDED_GIT_PROXY ]]; then git config --global http.proxy $NEEDED_GIT_PROXY; fi"
 RUN git config --global https.postBuffer 123289600 && \
     git config --global http.sslverify false
 
