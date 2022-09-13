@@ -44,10 +44,7 @@ make[1]: Leaving directory 'oai-cn5g-upf-vpp/vpp/build-root'
 VPP UPG initializing
 Installing VPP
 ```
-### Wipe VPP source
-```bash
-/oai-cn5g-upf-vpp/build/scripts$ ./build_vpp_upf -w
-```
+
 ### Networking Setup 
 We need veth pairs type of interfaces for vpp switch. So we create three veth pairs (n3, n4 and n6) as below -
 ```bash
