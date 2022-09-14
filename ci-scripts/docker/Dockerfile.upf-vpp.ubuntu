@@ -28,7 +28,7 @@
 # BUILDER IMAGE
 #---------------------------------------------------------------------
 
-ARG BASE_IMAGE=ubuntu:18.04
+ARG BASE_IMAGE=ubuntu:bionic
 FROM vpp-upf-base:latest AS vpp-upf-builder
 
 WORKDIR /vpp-upf
@@ -90,12 +90,12 @@ COPY --from=vpp-upf-builder \
       /usr/lib/x86_64-linux-gnu/vpp_plugins/
 
 COPY --from=vpp-upf-builder \
+#     /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libnat.so.21.01.1 \
      /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvppinfra.so.21.01.1 \
      /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvnet.so.21.01.1 \
      /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvlibmemory.so.21.01.1 \
      /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libvlib.so.21.01.1 \
      /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libsvm.so.21.01.1 \
-#     /vpp-upf/vpp/build-root/install-vpp-native/vpp/lib/libnat.so.21.01.1 \
      /usr/lib/x86_64-linux-gnu/
 
 RUN ldconfig && \
