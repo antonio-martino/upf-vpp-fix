@@ -30,8 +30,6 @@
 #---------------------------------------------------------------------
 FROM registry.access.redhat.com/ubi7/ubi:latest AS vpp-upf-builder
 
-ARG NEEDED_GIT_PROXY
-
 # Copy the entitlements
 COPY ./etc-pki-entitlement /etc/pki/entitlement
 
@@ -43,23 +41,24 @@ RUN rm -f /etc/rhsm-host && \
     subscription-manager repos --enable rhel-server-rhscl-7-rpms && \
     subscription-manager repos --enable rhel-7-server-optional-rpms && \
     yum update -y && \
-    yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm &&\
+    yum install -y \
+        wget && \
+    wget --tries=4 --retry-connrefused --wait=8 https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm &&\
+    yum install -y epel-release-latest-7.noarch.rpm && \
+    rm -f epel-release-latest-7.noarch.rpm && \
     yum install -y \
         python3 \
         psmisc \
         git \
         make \
         patch \
-        sudo \
-        wget && \
-	rm -rf /var/lib/apt/lists/*
+        sudo
 
 # Some GIT configuration command quite useful
-RUN /bin/bash -c "if [[ -v NEEDED_GIT_PROXY ]]; then git config --global http.proxy $NEEDED_GIT_PROXY; fi"
 RUN git config --global https.postBuffer 123289600 && \
     git config --global http.sslverify false
 
-RUN wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
+RUN wget --tries=4 --retry-connrefused --wait=8 http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
          http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm \ 
          && rpm -i *.rpm
 
@@ -79,7 +78,10 @@ RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
 RUN make install-dep -C vpp/
 RUN make build-release -C vpp/ && \
     ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp && \
-    ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl
+    ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl && \
+    # Remove entitlements and Subscription Manager configs
+    rm -rf /etc/pki/entitlement && \
+    rm -rf /etc/rhsm
 
 #---------------------------------------------------------------------
 # TARGET IMAGE
@@ -97,10 +99,14 @@ RUN yum repolist --disablerepo=* && \
       tzdata\
       iproute \
       numactl-devel \
-      wget \
+      wget && \
+    wget --tries=4 --retry-connrefused --wait=8 \
       https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && \
-    wget http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
-         http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm && \
+    rpm -i *.rpm && \
+    rm *.rpm && \
+    wget --tries=4 --retry-connrefused --wait=8 \
+      http://repo.openfusion.net/centos7-x86_64/hyperscan-devel-5.3.0-1.of.el7.x86_64.rpm \
+      http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm && \
     rpm -i *.rpm && \
     rm *.rpm && \
     yum remove -y wget && \
