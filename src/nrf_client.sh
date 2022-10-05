@@ -29,8 +29,6 @@
 #*/
 #"""
 
-UUID=@UUID@
-CONFIG_DIR=@CONFIG_DIR@
 NRF_URL=$NRF_IP_ADDR:$NRF_PORT/nnrf-nfm/v1/nf-instances/$UUID
 
 ##### Variables #####

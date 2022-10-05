@@ -63,6 +63,7 @@ RUN yum repolist --disablerepo=* && \
       tzdata\
       iproute \
       numactl-devel \
+      python3 \
       wget && \
     wget --tries=4 --retry-connrefused --wait=8 \
       https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && \
@@ -85,9 +86,8 @@ COPY --from=vpp-upf-builder \
        /vpp-upf/src/nrf_client.sh ./
 
 COPY --from=vpp-upf-builder \
-      /vpp-upf/scripts/upf_conf/init.conf \
       /vpp-upf/scripts/upf_conf/startup_debug.conf \
-      /vpp-upf/scripts/upf_conf/upf_profile.json \
+      /vpp-upf/scripts/upf_conf/create_configuration.py \
       /openair-upf/etc/
 
 COPY --from=vpp-upf-builder \
