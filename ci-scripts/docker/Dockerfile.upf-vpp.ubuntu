@@ -68,6 +68,7 @@ RUN apt-get update && \
         iputils-ping \
         curl \
         libnuma1 \
+        python3 \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /openair-upf/bin
@@ -79,9 +80,8 @@ COPY --from=vpp-upf-builder \
        ./
 
 COPY --from=vpp-upf-builder \
-       /vpp-upf/scripts/upf_conf/init.conf \
        /vpp-upf/scripts/upf_conf/startup_debug.conf \
-       /vpp-upf/scripts/upf_conf/upf_profile.json \
+       /vpp-upf/scripts/upf_conf/create_configuration.py \
        /openair-upf/etc/
 
 COPY --from=vpp-upf-builder \
