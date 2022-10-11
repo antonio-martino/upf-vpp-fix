@@ -52,6 +52,9 @@ class InitFile:
             f"ip route add 0.0.0.0/0 table {iface['table_id']} via {iface['ip_remote']} host-{iface['name']}\n")
 
     def create_upf_nwi(self, iface):
+        if not iface.get('nwi'):
+            print(f"You need to specify NWI for interface {iface['name']}")
+            exit(-1)
         self.nwis.append(
             f"upf nwi name {iface['nwi']} vrf {iface['table_id']}\n")
 
@@ -147,9 +150,12 @@ class Profile:
                 # TODO should we have a distinct value for endpointFQDN?
                 upf_ifaces.append(upf_iface)
 
-                if iface["dnai"]:
+                if iface.get("dnai"):
                     dnais.append(iface["dnai"])
                     dnais_nw_instance[iface["dnai"]] = iface["nwi"]
+                else:
+                    print(f"Warning: You did not configure DNAI for interface {iface['name']}. "
+                          f"Edge computing not supported.")
         profile["nfInstanceId"] = self.upf_conf["uuid"]
         profile["capacity"] = CAPACITY
         profile["fqdn"] = self.upf_conf["fqdn"]

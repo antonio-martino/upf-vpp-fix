@@ -31,7 +31,7 @@ import pyshark
 NRF_IP_ADDRESS = '192.168.71.130'
 SMF_IP_ADDRESS = '192.168.71.133'
 UPF_IP_ADDRESS = '192.168.71.134'
-UPF_N4_IP_ADDRESS = '192.168.71.202'
+UPF_N4_IP_ADDRESS = '192.168.71.201'
 
 # PGCP Constants
 PFCP_MSG_TYPE__SX_HEARTBEAT_REQUEST = '1'
@@ -69,7 +69,7 @@ def check_if_upf_registers_to_nrf(pcap_file):
 							status201 = True
 					result = re.search('json_value_string', str(pkt.http2.field_names))
 					if result is not None:
-						if pkt.http2.json_value_string == 'gw1.vppupf.node.5gcn.mnc95.mcc208.3gppnetwork.org':
+						if pkt.http2.json_value_string == 'vpp-upf.node.5gcn.mnc95.mcc208.3gppnetwork.org':
 							upf_fqdn = True
 						res['upf_nrf_fqdn'] = pkt.http2.json_value_string
 					if status201 and upf_fqdn:
