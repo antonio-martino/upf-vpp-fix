@@ -202,11 +202,6 @@ services:
                     ip route add 12.1.1.0/24 via 192.168.73.201 dev eth0; \
                     trap : TERM INT; sleep infinity & wait;
                     " ]
-        healthcheck:
-            test: /bin/bash -c "iptables -L -t nat | grep MASQUERADE"
-            interval: 10s
-            timeout: 5s
-            retries: 5
         depends_on:
             - vpp-upf
         networks:
