@@ -138,7 +138,7 @@ def deployObject(service, tag, compose_file):
         subprocess_run_w_echo('docker image inspect --format="Date = {{.Created}}" oai-smf:develop >> ../archives/oai_smf_image_info.log')
         subprocess_run_w_echo('sed -i -e "s#oai-amf:latest#oai-amf:develop#" -e "s#oai-smf:latest#oai-smf:develop#" ./ci-' + compose_file)
         subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./ci-' + compose_file + ' up -d ' + service)
-        expect_healthy = 5
+        expect_healthy = 6
 
     # Counting the number of healthy containers
     cmd = 'docker-compose -p vpp-sanity -f ./ci-' + compose_file + ' ps -a'
@@ -169,9 +169,9 @@ def undeployObject(service, compose_file):
 
     os.chdir('docker-compose')
     if os.path.exists('./ci-' + compose_file):
-        subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./ci-' + compose_file + ' down')
+        subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./ci-' + compose_file + ' down -t 0')
     else:
-        subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./' + compose_file + ' down')
+        subprocess_run_w_echo('docker-compose -p vpp-sanity -f ./' + compose_file + ' down -t 0')
 
     if os.path.exists('/tmp/ci-upf-vpp-sanity.pcap'):
         subprocess_run_w_echo('sudo rm -f /tmp/ci-upf-vpp-sanity.pcap')
@@ -215,7 +215,7 @@ def checkDeployment(service, compose_file):
             subprocess_run_w_echo('docker logs ' + line.split(' ')[0] + ' > ../archives/' + line.split(' ')[0] + '.log 2>&1')
             healthy_cnt += 1
 
-    if upf_register and (healthy_cnt == 5):
+    if upf_register and pfcp_association and (healthy_cnt == 6):
         subprocess_run_w_echo('echo "SANITY-CHECK-DEPLOYMENT: OK" > ../archives/deployment_status.log')
     else:
         subprocess_run_w_echo('echo "SANITY-CHECK-DEPLOYMENT: KO" > ../archives/deployment_status.log')

@@ -33,13 +33,6 @@ services:
         networks:
             public_net_cp:
                 ipv4_address: 192.168.71.130
-        volumes:
-            - ./nrf-healthcheck.sh:/openair-nrf/bin/nrf-healthcheck.sh
-        healthcheck:
-            test: /bin/bash -c "/openair-nrf/bin/nrf-healthcheck.sh"
-            interval: 10s
-            timeout: 5s
-            retries: 5
     oai-amf:
         container_name: "oai-amf"
         image: oai-amf:latest
@@ -97,13 +90,6 @@ services:
             - mysql
             - vpp-upf
             - oai-ext-dn
-        volumes:
-            - ./amf-healthcheck.sh:/openair-amf/bin/amf-healthcheck.sh
-        healthcheck:
-            test: /bin/bash -c "/openair-amf/bin/amf-healthcheck.sh"
-            interval: 10s
-            timeout: 15s
-            retries: 5
         networks:
             public_net_cp:
                 ipv4_address: 192.168.71.132
@@ -143,13 +129,6 @@ services:
             - "vpp-upf.node.5gcn.mnc95.mcc208.3gppnetwork.org:192.168.71.201"
         depends_on:
             - oai-amf
-        volumes:
-             - ./smf-healthcheck.sh:/openair-smf/bin/smf-healthcheck.sh
-        healthcheck:
-             test: /bin/bash -c "/openair-smf/bin/smf-healthcheck.sh"
-             interval: 10s
-             timeout: 5s
-             retries: 5
         networks:
             public_net_cp:
                 ipv4_address: 192.168.71.133
@@ -204,6 +183,11 @@ services:
                     " ]
         depends_on:
             - vpp-upf
+        healthcheck:
+            test: /bin/bash -c "iptables -L -t nat | grep MASQUERADE"
+            interval: 10s
+            timeout: 5s
+            retries: 5
         networks:
             public_net_core:
                 ipv4_address: 192.168.73.135
