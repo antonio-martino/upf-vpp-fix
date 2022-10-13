@@ -6,6 +6,7 @@ We need create/use a host interface that will attach to a linux AF_PACKET interf
 Below is sample vpp-upf configuration. We use at least three veth-pairs as UPF interfaces (e.g. N3, N4, N6/N9 etc). <br/>
  <br/>
 
+When using docker-compose, you can also auto-generate this configuration (see [VPP_CONFIG_GENERATION.md](./VPP_UPF_CONFIG_GENERATION.md)).
 
 ```bash
 ip table add 1
