@@ -29,6 +29,9 @@
 #*/
 #"""
 
+if [ ! -v CONFIG_DIR ]; then
+        CONFIG_DIR=/openair-upf/etc
+fi
 UPF_PROFILE=$CONFIG_DIR/upf_profile.json
 
 if [ ! -v UUID ]; then
@@ -51,14 +54,15 @@ NF_HEARTBEAT_START=5
 ##### NF Registration #####
 echo "Sending NF Registration Request (HTTP Version $HTTP_VERSION)"
 if [[ ${HTTP_VERSION} == 2 ]];then
-        echo 'curl command options are: ${HTTP2} ${DUMP_STATUS_CODE} -X PUT ${NRF_URL} -d @${UPF_PROFILE} -H "${CONTENT_TYPE}"'
+        echo "curl command options are: ${HTTP2} ${DUMP_STATUS_CODE} -X PUT ${NRF_URL} -d @${UPF_PROFILE} -H \"${CONTENT_TYPE}\""
         response=$(curl $HTTP2 $DUMP_STATUS_CODE -X PUT $NRF_URL -d @$UPF_PROFILE -H "$CONTENT_TYPE")
 else
-        echo 'curl command options are: ${DUMP_STATUS_CODE} -X PUT ${NRF_URL} -d @${UPF_PROFILE} -H "${CONTENT_TYPE}"'
+        echo "curl command options are: ${DUMP_STATUS_CODE} -X PUT ${NRF_URL} -d @${UPF_PROFILE} -H \"${CONTENT_TYPE}\""
         response=$(curl $DUMP_STATUS_CODE -X PUT $NRF_URL -d @$UPF_PROFILE -H "$CONTENT_TYPE")
 fi
 
 ##### NF Heartbeat #####
+DISPLAY_CMD=1
 if [[ ${response} == 201 || ${response} == 200 ]];then
         echo -e "Received NF registration response (HTTP_STATUS_CODE_200/201)\n"
         sleep $NF_HEARTBEAT_START
@@ -66,10 +70,17 @@ if [[ ${response} == 201 || ${response} == 200 ]];then
         do
                 echo "Sending NF heartbeat request"
                 if [[ ${HTTP_VERSION} == 2 ]]; then
+                        if [ $DISPLAY_CMD -eq 1 ]; then
+                                echo "curl command options are: ${HTTP2} ${DUMP_STATUS_CODE} -X PATCH ${NRF_URL} -d ${PATCH_DATA} -H \"${CONTENT_TYPE}\""
+                        fi
                         response=$(curl $HTTP2 $DUMP_STATUS_CODE -X PATCH  $NRF_URL -d $PATCH_DATA -H "$CONTENT_TYPE")
                 else
+                        if [ $DISPLAY_CMD -eq 1 ]; then
+                                echo "curl command options are: ${DUMP_STATUS_CODE} -X PATCH ${NRF_URL} -d ${PATCH_DATA} -H \"${CONTENT_TYPE}\""
+                        fi
                         response=$(curl $DUMP_STATUS_CODE -X PATCH  $NRF_URL -d $PATCH_DATA -H "$CONTENT_TYPE")
                 fi
+                DISPLAY_CMD=0
                 if [[ ${response} == 204 ]];then
                         echo -e "Received NF heartbeat response (HTTP_STATUS_CODE_204)\n"
                 fi
