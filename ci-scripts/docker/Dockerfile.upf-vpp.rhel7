@@ -74,6 +74,11 @@ RUN yum repolist --disablerepo=* && \
       http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm && \
     rpm -i *.rpm && \
     rm *.rpm && \
+    # The CURL version installed is 7.29 and does not support HTTP2
+    wget --tries=4 --retry-connrefused --wait=8 \
+      https://github.com/moparisthebest/static-curl/releases/download/v7.85.0/curl-amd64 \
+      -O /usr/bin/curl && \
+    chmod +x /usr/bin/curl && \
     yum remove -y wget && \
     yum clean all -y && \
     rm -rf /var/cache/yum /var/cache/dnf
