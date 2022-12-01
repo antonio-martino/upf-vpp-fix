@@ -24,7 +24,7 @@
 # author Laurent Thomas, Lionel GAUTHIER, Rohan KHARADE
 #
 #######################################
-SUPPORTED_DISTRO="Ubuntu 18.04, Ubuntu 20.04"
+SUPPORTED_DISTRO="Ubuntu 18.04, Ubuntu 20.04, Ubuntu 22.04"
 #SUPPORTED_DISTRO="Ubuntu 18.04, Ubuntu 20.04, CentOS 7, RHEL 7"
 #SUPPORTED_DISTRO="Ubuntu 18.04"
 if [ ! -f /etc/os-release ]; then
@@ -41,8 +41,9 @@ case "$OS_DISTRO" in
 esac
 
 IS_CONTAINER=`egrep -c "docker|kubepods" /proc/self/cgroup`
+IS_DOCKERBUILD=${IS_DOCKERFILE:-0}
 
-if [ $IS_CONTAINER -eq 0 ]
+if [ $IS_CONTAINER -eq 0 ] && [ $IS_DOCKERBUILD -eq 0 ]
 then
   SUDO='sudo -S -E'
 else
@@ -84,7 +85,7 @@ echo_info()    { cecho "$*" $blue         ;}
 
 #-------------------------------------------------------------------------------
 # From https://stackoverflow.com/questions/4023830/how-to-compare-two-strings-in-dot-separated-version-format-in-bash
-# arg1 is a dotted (or not) version number (ex 4.10.6.56-ubunutu) 
+# arg1 is a dotted (or not) version number (ex 4.10.6.56-ubunutu)
 # arg2 is a dotted (or not) version number (ex 4.10.6.56-ubunutu)
 # return 0 if $1 lower or equal $2, else 1
 version_le() {
@@ -131,6 +132,7 @@ check_supported_distribution() {
     case "$distribution" in
         "ubuntu18.04") return 0 ;;
         "ubuntu20.04") return 0 ;;
+        "ubuntu22.04") return 0 ;;
         #"rhel7")       return 0 ;;
         #"centos7")     return 0 ;;
     esac
@@ -187,6 +189,3 @@ set_openair_env(){
   openair_path=${openair_path%/docker*}
   export OPENAIRCN_DIR=$openair_path
 }
-
-
-
