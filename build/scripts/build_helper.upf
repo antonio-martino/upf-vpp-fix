@@ -55,7 +55,7 @@ check_install_vpp_upf_deps() {
       TZ=Europe/Paris
       ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
   fi
-  
+
   # Compilers, generators, ...
   if [[ $OS_DISTRO == "ubuntu" ]]; then
     PACKAGE_LIST="\
@@ -81,7 +81,7 @@ check_install_vpp_upf_deps() {
   echo "Install build tools"
   $SUDO $INSTALLER update && $SUDO $INSTALLER install $OPTION $PACKAGE_LIST
   ret=$?;[[ $ret -ne 0 ]] && return $ret
-  
+
   check_install_vpp_upf_source_deps
 
   return 0
@@ -90,7 +90,7 @@ check_install_vpp_upf_deps() {
 
 check_install_vpp_upf_source_deps() {
   if [ -d "$OPENAIRCN_DIR/vpp" ]; then
-     echo_error "Warning :- vpp source is already present at $OPENAIRCN_DIR/... use option -w to wipe out vpp source"  
+     echo_error "Warning :- vpp source is already present at $OPENAIRCN_DIR/... use option -w to wipe out vpp source"
   fi
   install_dep
 }
@@ -108,6 +108,8 @@ install_dep(){
     $SUDO rm -rf  /etc/apt/apt.conf.d/90forceyes
     $SUDO sh -c 'echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes'
     $SUDO sh -c 'echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes'
+    add_Travelping_upf_plugin
+    pushd $OPENAIRCN_DIR/
     make install-dep -C vpp
     return 0
 }
