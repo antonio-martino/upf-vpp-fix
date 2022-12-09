@@ -60,7 +60,7 @@ $ git clone https://github.com/secdev/scapy.git
 * Send DL packet
 ```bash
 $ cd scapy/ && sudo ./run_scapy
->> sendp(Ether(dst="02:fe:bf:db:56:57")/
+>> sendp(Ether(dst="00:00:00:00:00:0b")/
                     IP(src="192.168.73.1",dst="10.10.10.10",version=4)/
                     ICMP(), iface="n6out", count=10)
 ```
@@ -68,7 +68,7 @@ $ cd scapy/ && sudo ./run_scapy
 ```bash
 $ cd scapy/ && sudo ./run_scapy
 >>> from scapy.contrib.gtp import GTP_U_Header, GTPPDUSessionContainer
->>> sendp(Ether(dst="02:fe:f7:68:a5:91")/
+>>> sendp(Ether(dst="00:00:00:00:00:0a")/
                     IP(src="192.168.72.1",dst="192.168.72.201")/
                     UDP(dport=2152)/GTP_U_Header(teid=1234)/ GTPPDUSessionContainer(type=1, QFI=5)/ 
                     IP(src="10.10.10.10",dst="192.168.73.1",version=4)/ 
