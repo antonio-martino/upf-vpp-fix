@@ -1,5 +1,14 @@
 # RELEASE NOTES: #
 
+## v1.5.0 -- January 2023 ##
+
+* Ubuntu22.04 support
+* SNSSAI fix
+* Support UL CL UPF deployment
+* Support I-UPF / A-UPF N9 UPF deployment
+* GTP payload length fix
+* Major Configuration update
+
 ## v1.4.0 -- July 2022 ##
 
 * Standalone support validated for traffic steering and redirection
