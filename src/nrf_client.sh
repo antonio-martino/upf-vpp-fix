@@ -54,11 +54,11 @@ NF_HEARTBEAT_START=5
 ##### NF Registration #####
 echo "Sending NF Registration Request (HTTP Version $HTTP_VERSION)"
 if [[ ${HTTP_VERSION} == 2 ]];then
-        echo "curl command options are: ${HTTP2} ${DUMP_STATUS_CODE} -X PUT ${NRF_URL} -d @${UPF_PROFILE} -H \"${CONTENT_TYPE}\""
-        response=$(curl $HTTP2 $DUMP_STATUS_CODE -X PUT $NRF_URL -d @$UPF_PROFILE -H "$CONTENT_TYPE")
+        echo "curl command options are: ${HTTP2} ${DUMP_STATUS_CODE} -X PUT ${NRF_URL} -d @${UPF_PROFILE} -H \"${CONTENT_TYPE}\" -H \"Expect:\""
+        response=$(curl $HTTP2 $DUMP_STATUS_CODE -X PUT $NRF_URL -d @$UPF_PROFILE -H "$CONTENT_TYPE" -H "Expect:")
 else
-        echo "curl command options are: ${DUMP_STATUS_CODE} -X PUT ${NRF_URL} -d @${UPF_PROFILE} -H \"${CONTENT_TYPE}\""
-        response=$(curl $DUMP_STATUS_CODE -X PUT $NRF_URL -d @$UPF_PROFILE -H "$CONTENT_TYPE")
+        echo "curl command options are: ${DUMP_STATUS_CODE} -X PUT ${NRF_URL} -d @${UPF_PROFILE} -H \"${CONTENT_TYPE}\" -H \"Expect:\""
+        response=$(curl $DUMP_STATUS_CODE -X PUT $NRF_URL -d @$UPF_PROFILE -H "$CONTENT_TYPE" -H "Expect:")
 fi
 
 ##### NF Heartbeat #####
@@ -71,14 +71,14 @@ if [[ ${response} == 201 || ${response} == 200 ]];then
                 echo "Sending NF heartbeat request"
                 if [[ ${HTTP_VERSION} == 2 ]]; then
                         if [ $DISPLAY_CMD -eq 1 ]; then
-                                echo "curl command options are: ${HTTP2} ${DUMP_STATUS_CODE} -X PATCH ${NRF_URL} -d ${PATCH_DATA} -H \"${CONTENT_TYPE}\""
+                                echo "curl command options are: ${HTTP2} ${DUMP_STATUS_CODE} -X PATCH ${NRF_URL} -d ${PATCH_DATA} -H \"${CONTENT_TYPE}\" -H \"Expect:\""
                         fi
-                        response=$(curl $HTTP2 $DUMP_STATUS_CODE -X PATCH  $NRF_URL -d $PATCH_DATA -H "$CONTENT_TYPE")
+                        response=$(curl $HTTP2 $DUMP_STATUS_CODE -X PATCH  $NRF_URL -d $PATCH_DATA -H "$CONTENT_TYPE" -H "Expect:")
                 else
                         if [ $DISPLAY_CMD -eq 1 ]; then
-                                echo "curl command options are: ${DUMP_STATUS_CODE} -X PATCH ${NRF_URL} -d ${PATCH_DATA} -H \"${CONTENT_TYPE}\""
+                                echo "curl command options are: ${DUMP_STATUS_CODE} -X PATCH ${NRF_URL} -d ${PATCH_DATA} -H \"${CONTENT_TYPE}\" -H \"Expect:\""
                         fi
-                        response=$(curl $DUMP_STATUS_CODE -X PATCH  $NRF_URL -d $PATCH_DATA -H "$CONTENT_TYPE")
+                        response=$(curl $DUMP_STATUS_CODE -X PATCH  $NRF_URL -d $PATCH_DATA -H "$CONTENT_TYPE" -H "Expect:")
                 fi
                 DISPLAY_CMD=0
                 if [[ ${response} == 204 ]];then
