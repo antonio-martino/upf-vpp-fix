@@ -180,7 +180,7 @@ pipeline {
                 gitlabCommitStatus(name: "Build RHEL7 UPF-VPP Image") {
                   // It's a different agent from main one.
                   prepareWorkspaceMergeCase()
-                  sh "sudo podman image rm oai-udr:${udr_tag} || true"
+                  sh "sudo podman image rm oai-upf-vpp:${upf_tag} || true"
                   sh "sudo podman image prune --force"
                   if ("PUSH".equals(env.gitlabActionType)) {
                     // In case of push to `develop` branch we build from scratch
