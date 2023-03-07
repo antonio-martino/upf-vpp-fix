@@ -568,7 +568,7 @@ class HtmlReport():
 			if os.path.isfile(cwd + '/archives/' + logFileName):
 				section_start_pattern = 'RUN groupadd vpp'
 				if variant == 'docker':
-					section_end_pattern = 'Successfully tagged oai-upf-vpp:'
+					section_end_pattern = 'naming to docker.io/library/oai-upf-vpp:'
 				else:
 					section_end_pattern = 'COMMIT oai-upf-vpp:'
 				section_status = False
@@ -619,34 +619,32 @@ class HtmlReport():
 			if os.path.isfile(cwd + '/archives/' + logFileName):
 				if nfType == 'UPF-VPP':
 					if variant == 'docker':
-						section_start_pattern = 'Successfully tagged oai-upf-vpp:'
+						section_start_pattern = 'naming to docker.io/library/oai-upf-vpp:'
 						section_end_pattern = 'OAI-UPF-VPP DOCKER IMAGE BUILD'
 					else:
 						section_start_pattern = 'COMMIT oai-upf-vpp:'
 						section_end_pattern = 'OAI-UPF-VPP PODMAN RHEL7 IMAGE BUILD'
 				section_status = False
 				status = False
+				imageTag = 'notAcorrectTagForTheMoment'
 				with open(cwd + '/archives/' + logFileName, 'r') as logfile:
 					for line in logfile:
-						result = re.search(section_start_pattern, line)
+						result = re.search(f'{section_start_pattern}([0-9a-zA-Z\-\_\.]+)', line)
 						if result is not None:
 							section_status = True
+							imageTag = result.group(1)
 						result = re.search(section_end_pattern, line)
 						if result is not None:
 							section_status = False
 						if section_status:
 							if nfType == 'UPF-VPP':
-								if self.git_pull_request:
-									result = re.search('oai-upf-vpp *ci-tmp ', line)
-								else:
-									result = re.search('oai-upf-vpp *develop ', line)
+								result = re.search(f'oai-upf-vpp *{imageTag}', line)
 							if result is not None and not status:
-								if variant == 'docker':
-									result = re.search('ago *([0-9A-Z\.]+)', line)
-								else:
-									result = re.search('ago *([0-9\.]+ [A-Z]+)', line)
+								result = re.search('ago  *([0-9A-Z ]+)', line)
 								if result is not None:
 									size = result.group(1)
+									if variant == 'docker':
+										size = re.sub('MB', ' MB', size)
 									status = True
 					logfile.close()
 				if status:

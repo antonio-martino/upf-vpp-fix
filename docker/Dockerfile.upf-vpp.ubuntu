@@ -29,13 +29,13 @@
 #---------------------------------------------------------------------
 
 ARG BASE_IMAGE=ubuntu:bionic
-FROM $BASE_IMAGE AS vpp-upf-builder
+FROM $BASE_IMAGE AS vpp-upf-base
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV IS_DOCKERFILE=1
 
 # Installing hyperscan library for upf plugin
-RUN apt update && \
+RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes && \
     DEBIAN_FRONTEND=noninteractive apt-get install --yes \
         git \
@@ -44,35 +44,35 @@ RUN apt update && \
         wget \
         make \
         build-essential \
-        libhyperscan-dev \
-  && rm -rf /var/lib/apt/lists/*
-
+        libhyperscan-dev && \
+    touch /etc/apt/apt.conf.d/90forceyes && \
+    echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes && \
+    echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes
 
 # Some GIT configuration commands quite useful
 RUN git config --global https.postBuffer 123289600 && \
     git config --global http.sslverify false
 
 WORKDIR /vpp-upf
-COPY . .
+COPY ./scripts/apply_upg_patches.sh /vpp-upf/scripts/apply_upg_patches.sh
 
 # Applying vpp patches
 RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
     git clone -b stable/1.2 https://github.com/travelping/upg-vpp.git && \
-    cd upg-vpp && \
-    cd .. && \
     mv upg-vpp/upf/ vpp/src/plugins/ && \
-    mv upg-vpp/vpp-patches/* scripts/patches/ && \
+    mkdir -p scripts/upg-patches/ && \
+    mv upg-vpp/vpp-patches/* scripts/upg-patches/ && \
     mv upg-vpp/vpp.spec / && \
-    ./scripts/apply_vpp_patches.sh && \
-    touch /etc/apt/apt.conf.d/90forceyes && \
-    echo  "APT::Get::Assume-Yes "true";" >> /etc/apt/apt.conf.d/90forceyes && \
-    echo  "APT::Get::force-yes "true";" >> /etc/apt/apt.conf.d/90forceyes
+    ./scripts/apply_upg_patches.sh && \
+    make install-dep -C vpp
 
 # To Do - remove unnecessary pulgin build to optimise build time e.g. ipsec, dpdk etc.
 
 # Build vpp with Travelping upf plugin
-RUN make install-dep -C vpp
-RUN make build-release -C vpp && \
+FROM vpp-upf-base AS vpp-upf-builder
+COPY . /vpp-upf
+RUN ./scripts/apply_vpp_patches.sh && \
+    make build-release -C vpp && \
     ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp && \
     ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl
 
