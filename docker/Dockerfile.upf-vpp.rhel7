@@ -28,7 +28,7 @@
 #---------------------------------------------------------------------
 # BUILDER IMAGE
 #---------------------------------------------------------------------
-FROM registry.access.redhat.com/ubi7/ubi:latest AS vpp-upf-builder
+FROM registry.access.redhat.com/ubi7/ubi:latest AS vpp-upf-base
 
 ENV IS_DOCKERFILE=1
 
@@ -64,21 +64,28 @@ RUN wget --tries=4 --retry-connrefused --wait=8 http://repo.openfusion.net/cento
          http://repo.openfusion.net/centos7-x86_64/hyperscan-5.3.0-1.of.el7.x86_64.rpm \
          && rpm -i *.rpm
 
-WORKDIR /vpp-upf
-COPY . .
+WORKDIR /vpp-upf/scripts/upg-patches
+COPY ./scripts/apply_upg_patches.sh /vpp-upf/scripts/apply_upg_patches.sh
+COPY ./scripts/install-patches/rpm_dep_force_install.patch /vpp-upf/scripts/upg-patches/
 
-# Applying vpp patches
+# Applying vpp patches and installation patches
+# Generating only a base image with means to build
+WORKDIR /vpp-upf
 RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
     git clone -b stable/1.2 https://github.com/travelping/upg-vpp.git && \
-    cd upg-vpp && \
-    cd .. && \
     mv upg-vpp/upf/ vpp/src/plugins/ && \
-    mv upg-vpp/vpp-patches/* scripts/patches/ && \
+    mv upg-vpp/vpp-patches/* scripts/upg-patches/ && \
     mv upg-vpp/vpp.spec / && \
-    ./scripts/apply_vpp_patches.sh
+    ./scripts/apply_upg_patches.sh && \
+    make install-dep -C vpp
 
-RUN make install-dep -C vpp/
-RUN make build-release -C vpp/ && \
+# Builder stage. Only apply source code patches.
+# Build vpp with Travelping upf plugin
+FROM vpp-upf-base AS vpp-upf-builder
+WORKDIR /vpp-upf
+COPY . /vpp-upf
+RUN ./scripts/apply_vpp_patches.sh && \
+    make build-release -C vpp && \
     ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp && \
     ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl && \
     # Remove entitlements and Subscription Manager configs

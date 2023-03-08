@@ -274,23 +274,52 @@ class HtmlReport():
 			if os.path.isfile(cwd + '/archives/' + logFileName):
 				status = False
 				section_start_pattern = 'RUN git clone -b stable/2101 https://github.com/fdio/vpp.git'
-				if self.git_pull_request:
-					section_end_pattern = 'RUN make build-release -C vpp'
-				else:
-					section_end_pattern = 'RUN make install-dep -C vpp'
+				section_end_pattern = 'make: Entering directory .*/vpp-upf/vpp'
 				section_status = False
+				vppClone = False
+				upgClone = False
+				patching = False
+				usingBaseImage = False
+				usingCache = False
+				build_stage_id = 'NotAcorrectBuildStageId'
 				with open(cwd + '/archives/' + logFileName, 'r') as logfile:
 					for line in logfile:
+						result = re.search('FROM vpp-upf-base:latest', line)
+						if result is not None:
+							usingBaseImage = True
 						result = re.search(section_start_pattern, line)
 						if result is not None:
 							section_status = True
-						result = re.search(section_end_pattern, line)
+							res2 = re.search('^#([0-9]+).* RUN', line)
+							if res2 is not None:
+								build_stage_id = res2.group(1)
+						result = re.search(f'^#{build_stage_id} CACHED', line)
 						if result is not None:
+							usingCache = True
+						result = re.search(section_end_pattern, line)
+						if result is not None and section_status:
 							section_status = False
-							status = True
+							status = vppClone and upgClone and patching
+						result = re.search('Cloning into \'vpp\'...', line)
+						if result is not None and section_status:
+							vppClone = True
+						result = re.search('Cloning into \'upg-vpp\'...', line)
+						if result is not None and section_status:
+							upgClone = True
+						result = re.search('patching file src/vnet/devices/tap/tap.c', line)
+						if result is not None and section_status:
+							patching = True
 					logfile.close()
 
-				if status:
+				if usingBaseImage:
+					cell_msg = '      <td bgcolor="LightSeaGreen"><pre style="border:none; background-color:LightSeaGreen"><b>'
+					cell_msg += 'N/A:\n'
+					cell_msg += ' -- Not performed</b></pre></td>\n'
+				elif usingCache:
+					cell_msg = '      <td bgcolor="DarkSeaGreen"><pre style="border:none; background-color:DarkSeaGreen"><b>'
+					cell_msg += 'N/A:\n'
+					cell_msg += ' -- Not performed by using the CACHE</b></pre></td>\n'
+				elif status:
 					cell_msg = '      <td bgcolor="LimeGreen"><pre style="border:none; background-color:LimeGreen"><b>'
 					cell_msg += 'OK:\n'
 					cell_msg += ' -- All Git Operations went successfully</b></pre></td>\n'
@@ -325,25 +354,27 @@ class HtmlReport():
 			logFileName = 'upf_' + variant + '_image_build.log'
 			if os.path.isfile(cwd + '/archives/' + logFileName):
 				status = False
-				if self.git_pull_request:
-					section_start_pattern = 'RUN make build-release -C vpp'
-				else:
-					section_start_pattern = 'RUN make install-dep -C vpp'
+				section_start_pattern = 'RUN git clone -b stable/2101 https://github.com/fdio/vpp.git'
 				if variant == 'docker':
-					section_end_pattern = 'FROM ubuntu:bionic as oai-upf-vpp'
+					section_end_pattern = 'COPY --from=vpp-upf-builder'
 				else:
 					section_end_pattern = 'FROM registry.access.redhat.com/ubi7/ubi:latest AS oai-upf-vpp'
 				section_status = False
 				package_install = False
 				dpdk_build_start = False
 				dpdk_build_status = False
+				usingBaseImage = False
 				with open(cwd + '/archives/' + logFileName, 'r') as logfile:
 					for line in logfile:
+						result = re.search('FROM vpp-upf-base:latest', line)
+						if result is not None:
+							usingBaseImage = True
+							section_status = True
 						result = re.search(section_start_pattern, line)
 						if result is not None:
 							section_status = True
 						result = re.search(section_end_pattern, line)
-						if result is not None:
+						if result is not None and section_status:
 							section_status = False
 						if section_status:
 							result = re.search('Arch for platform \'vpp\' is native', line)
@@ -361,7 +392,7 @@ class HtmlReport():
 				else:
 					cell_msg = '	  <td bgcolor="Tomato"><pre style="border:none; background-color:Tomato"><b>'
 					cell_msg += 'KO:\n'
-				if not self.git_pull_request:
+				if not self.git_pull_request and not usingBaseImage:
 					cell_msg += ' -- make install-dep -C vpp\n'
 					if package_install:
 						cell_msg += '   ** Packages Installation: OK\n'
