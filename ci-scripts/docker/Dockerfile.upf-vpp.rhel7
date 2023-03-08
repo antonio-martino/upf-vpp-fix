@@ -21,7 +21,7 @@
 #---------------------------------------------------------------------
 #
 # Dockerfile for the VPP-UPG service
-#   Valid for RHEL 8.2
+#   Valid for RHEL 7
 #
 #---------------------------------------------------------------------
 
@@ -31,19 +31,11 @@
 FROM vpp-upf-base:latest AS vpp-upf-builder
 
 WORKDIR /vpp-upf
-COPY . .
+COPY . /vpp-upf
 
-# Applying vpp patches
-RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
-    git clone -b stable/1.2 https://github.com/travelping/upg-vpp.git && \
-    cd upg-vpp && \
-    cd .. && \
-    mv upg-vpp/upf/ vpp/src/plugins/ && \
-    mv upg-vpp/vpp-patches/* scripts/patches/ && \
-    mv upg-vpp/vpp.spec / && \
-    ./scripts/apply_vpp_patches.sh
-
-RUN make build-release -C vpp/ && \
+# Builder stage. Only apply source code patches.
+RUN ./scripts/apply_vpp_patches.sh && \
+    make build-release -C vpp/ && \
     ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp && \
     ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl
 
