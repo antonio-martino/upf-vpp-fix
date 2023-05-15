@@ -183,7 +183,7 @@ class HtmlReport():
 		self.file.write('	  <tr bgcolor="#33CCFF" >\n')
 		self.file.write('		<th>Stage Name</th>\n')
 		self.file.write('		<th>Image Kind</th>\n')
-		self.file.write('		<th>OAI UPF-VPP <font color="Gold">Ubuntu18</font> Image</th>\n')
+		self.file.write('		<th>OAI UPF-VPP <font color="Gold">Ubuntu20</font> Image</th>\n')
 		self.file.write('		<th>OAI UPF-VPP <font color="Gold">RHEL7</font> Image</th>\n')
 		self.file.write('	  </tr>\n')
 
