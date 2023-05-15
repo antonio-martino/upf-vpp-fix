@@ -1,5 +1,10 @@
 # RELEASE NOTES: #
 
+## v1.5.1 -- May 2023 ##
+
+* Published image on Docker-Hub is using now Ubuntu-20 as base image
+  * We will soon obsolete the build system for Ubuntu18.04
+
 ## v1.5.0 -- January 2023 ##
 
 * Ubuntu22.04 support
