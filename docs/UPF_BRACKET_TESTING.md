@@ -38,7 +38,7 @@ sudo brctl addif demo-oai n3out
 sudo ip link set dev n3out up
 ```
 * Run VPP_UPF  <br/>
-Make sure you have copied [startup_host.conf](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp/-/blob/upf-bracket-test/scripts/startup_host.conf) and [init_host.conf](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp/-/blob/upf-bracket-test/scripts/init_host.conf) to vpp folder and updated config paths accordingly.
+Make sure you have copied [startup_host.conf](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp/-/blob/develop/scripts/startup_host.conf) and [init_host.conf](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp/-/blob/develop/scripts/init_host.conf) to vpp folder and updated config paths accordingly.
 
 ```bash
 cd vpp/
@@ -46,7 +46,7 @@ sudo ./build-root/build-vpp-native/vpp/bin/vpp -c startup_host.conf
 ```
 ### Step 2: Create PFCP session
 Follow instruction [illustrated here](https://github.com/infinitydon/pfcp-kitchen-sink#pfcp-kitchen-sink) to build PFCP simulator. <br/>
-Create PFCP session using sample [session.yaml](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp/-/blob/upf-bracket-test/scripts/session.yaml). This will create PFCP session of single UE flow for uplink and downlink direction. <br/>
+Create PFCP session using sample [session.yaml](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp/-/blob/develop/scripts/session.yaml). This will create PFCP session of single UE flow for uplink and downlink direction. <br/>
 ```bash
 pfcp-kitchen-sink$ ./pfcpclient -r 192.168.70.201:8805 -s session.yaml
 PFCP client v0.1
