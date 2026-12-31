@@ -72,7 +72,9 @@ RUN git clone -b stable/2101 https://github.com/fdio/vpp.git && \
 FROM vpp-upf-base AS vpp-upf-builder
 WORKDIR /vpp-upf
 COPY . /vpp-upf
+# Modified by Antonio Martino, 2026: fail if the GTP-U patch is not applied
 RUN ./scripts/apply_vpp_patches.sh && \
+    grep -q ext_hdr_present vpp/src/plugins/upf/upf_gtpu_encap.c && \
     make build-release -C vpp && \
     ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vpp && \
     ldd /vpp-upf/vpp/build-root/install-vpp-native/vpp/bin/vppctl

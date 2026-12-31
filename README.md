@@ -1,3 +1,5 @@
+Unofficial fork of OAI UPF-VPP with a build fix (see MODIFICATIONS.md). Research use only. Not affiliated with OpenAirInterface. Upstream: https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp
+
 ------------------------------------------------------------------------------
 
                              OPENAIR-CN-5G

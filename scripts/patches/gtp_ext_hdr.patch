@@ -1,3 +1,4 @@
+Modified by Antonio Martino, 2026: GTPU_QFI 6 -> 1. See MODIFICATIONS.md
 --- a/src/plugins/upf/upf_gtpu_encap.c	2021-03-07 13:19:40.937167871 +0000
 +++ b/src/plugins/upf/upf_gtpu_encap.c	2021-03-07 15:27:03.082328061 +0000
 @@ -870,6 +870,8 @@
@@ -67,7 +68,7 @@
 +#define GTPU_EXT_HDR_PRESENT   52
 +#define GTPU_EXT_HDR_PDU_SESSION_CONTAINER   133
 +#define GTPU_NO_MORE_EXT_HDR 0
-+#define GTPU_QFI 6
++#define GTPU_QFI 1
 +
  /* *INDENT-OFF* */
  typedef CLIB_PACKED(struct
