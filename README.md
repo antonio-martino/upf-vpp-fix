@@ -20,9 +20,6 @@ was rejected because of a whitespace mismatch.
 | `docker/Dockerfile.upf-vpp.ubuntu` | no check | build fails if the patch is not applied |
 | `docker/Dockerfile.publish`, `licenses/` | not present | adds license files to the image |
 
-## Licenses
-See [NOTICE.md](NOTICE.md), [MODIFICATIONS.md](MODIFICATIONS.md) and [licenses/](licenses/).
-
 ## Build from source
 
     git clone -b fix https://github.com/antonio-martino/upf-vpp-fix.git
@@ -37,3 +34,6 @@ differ over time.
     docker pull antoniomartino22/upf-vpp-fix:qfi1-src
 
 Built from this repository.
+
+## Credits & Licenses
+See [NOTICE.md](NOTICE.md), [MODIFICATIONS.md](MODIFICATIONS.md) and [licenses/](licenses/).
