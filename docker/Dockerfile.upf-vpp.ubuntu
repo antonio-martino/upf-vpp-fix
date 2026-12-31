@@ -140,3 +140,6 @@ EXPOSE 8085/udp 2152/udp
 
 ENTRYPOINT ["/openair-upf/bin/entrypoint.sh"]
 CMD ["/openair-upf/run.sh"]
+
+# Modified: add license files to the image
+COPY licenses/ /licenses/
