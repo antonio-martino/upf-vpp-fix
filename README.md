@@ -27,13 +27,13 @@ See [NOTICE.md](NOTICE.md), [MODIFICATIONS.md](MODIFICATIONS.md) and [licenses/]
 
     git clone -b fix https://github.com/antonio-martino/upf-vpp-fix.git
     cd upf-vpp-fix
-    docker build -t upf-vpp-fix: -f docker/Dockerfile.upf-vpp.ubuntu .
+    docker build -t upf-vpp-fix:qfi1-src -f docker/Dockerfile.upf-vpp.ubuntu .
 
 The build downloads external sources and packages, so results may
 differ over time.
 
 ## Docker image
 
-    docker pull antoniomartino22/upf-vpp-fix:
+    docker pull antoniomartino22/upf-vpp-fix:qfi1-src
 
 Built from this repository.
